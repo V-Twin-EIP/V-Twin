@@ -12,12 +12,8 @@ The three domains are prioritized according to four criteria:
 
 Each criterion is scored from 1 to 3 from lowest to highest.
 
-| Rank | Domain | Project impact | 
-
-Technical uncertainty | Project dependency | Project dependency
-
-Need for external expertise | Total |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Rank | Domain | Project impact | Technical uncertainty | Project dependency | Need for external expertise | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Thermodynamics / tribology / wear | 3 | 3 | 3 | 3 | 12/12 |
 | 2 | Vehicle data / signals acquisition | 3 | 3 | 2 | 3 | 11/12 |
 | 3 | Architecture / performance | 2 | 2 | 1 | 2 | 7/12 |
