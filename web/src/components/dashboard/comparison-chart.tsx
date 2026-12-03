@@ -14,6 +14,9 @@ import type { Axis, ChartRow } from '@/lib/results'
 import { formatNumber } from '@/lib/results'
 
 interface Props {
+  quantity: 'displacement' | 'velocity'
+  runA: string | null
+  runB: string | null
   rows: ChartRow[]
   axis: Axis
   unit: string
@@ -22,7 +25,17 @@ interface Props {
   digits: number
 }
 
-export function ComparisonChart({ rows, axis, unit, labelA, labelB, digits }: Props) {
+export function ComparisonChart({
+  quantity,
+  runA,
+  runB,
+  rows,
+  axis,
+  unit,
+  labelA,
+  labelB,
+  digits,
+}: Props) {
   const config = {
     a: { label: labelA ?? 'Référence', color: 'var(--chart-5)' },
     b: { label: labelB ?? 'Variante', color: 'var(--chart-2)' },
@@ -35,7 +48,14 @@ export function ComparisonChart({ rows, axis, unit, labelA, labelB, digits }: Pr
       : undefined
 
   return (
-    <ChartContainer config={config} className="aspect-auto h-72 w-full">
+    <ChartContainer
+      config={config}
+      className="aspect-auto h-72 w-full"
+      data-chart={quantity}
+      data-axis={axis}
+      data-run-a={runA ?? undefined}
+      data-run-b={runB ?? undefined}
+    >
       <LineChart data={rows} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
         <XAxis
@@ -77,6 +97,7 @@ export function ComparisonChart({ rows, axis, unit, labelA, labelB, digits }: Pr
         {labelA && (
           <Line
             dataKey="a"
+            className="vtwin-line-a"
             type="monotone"
             stroke="var(--color-a)"
             strokeWidth={2}
@@ -88,6 +109,7 @@ export function ComparisonChart({ rows, axis, unit, labelA, labelB, digits }: Pr
         {labelB && (
           <Line
             dataKey="b"
+            className="vtwin-line-b"
             type="monotone"
             stroke="var(--color-b)"
             strokeWidth={2}

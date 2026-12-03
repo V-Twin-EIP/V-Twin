@@ -60,6 +60,8 @@ jobs:
         run: npm --prefix web run build
       - name: Real local-server smoke check
         run: uv run --locked --extra api python scripts/smoke_http.py
+      - name: Dashboard browser smoke check (installed Google Chrome)
+        run: uv run --locked --extra api python scripts/smoke_dashboard.py --screenshot artifacts/dashboard-smoke.png
       - name: Upload reports and builds
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

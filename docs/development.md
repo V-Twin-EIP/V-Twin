@@ -87,6 +87,7 @@ uv run --locked --extra api vtwin check-numerics
 npm --prefix web run check
 uv build --no-sources
 uv run --locked --extra api python scripts/smoke_http.py
+uv run --locked --extra api python scripts/smoke_dashboard.py
 ```
 
 The Python quality command runs Ruff lint/format checks, strict mypy for `src`, and two Import Linter contracts. The core cannot import HTTP/entrypoint adapters; application services cannot import numerical implementations. The composition root selects the implementation.

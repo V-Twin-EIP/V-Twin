@@ -55,6 +55,16 @@ import {
   summarize,
 } from '@/lib/results'
 
+import {
+  axisProbe,
+  measureCharts,
+  openProbe,
+  type ProbeState,
+  runProbe,
+  type TimingKind,
+  type TimingRecord,
+} from '@/lib/timing'
+
 import { ComparisonChart } from './comparison-chart'
 
 type Phase = 'idle' | 'submitting' | 'running' | 'loading' | 'done' | 'error'
@@ -69,12 +79,6 @@ type Connection =
   | { status: 'checking' }
   | { status: 'ok'; capabilities: Capabilities }
   | { status: 'error'; message: string }
-
-declare global {
-  interface Window {
-    __vtwinTimings?: { firstChartMs: number; comparisonMs: number | null }[]
-  }
-}
 
 const STATE_LABELS: Record<string, string> = {
   queued: 'En attente',
@@ -120,11 +124,8 @@ export function Dashboard() {
   const [historyError, setHistoryError] = useState<string | null>(null)
   const [axis, setAxis] = useState<Axis>('angle')
   const [importError, setImportError] = useState<string | null>(null)
-  const [timing, setTiming] = useState<{
-    firstChartMs: number
-    comparisonMs: number | null
-  }>()
-  const clickedAt = useRef<number | null>(null)
+  const [timings, setTimings] = useState<Partial<Record<TimingKind, TimingRecord>>>({})
+  const cancelMeasure = useRef<(() => void) | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -191,9 +192,22 @@ export function Dashboard() {
     [client, results],
   )
 
+  const track = useCallback(
+    (kind: TimingKind, start: number, probe: () => ProbeState, detail: string) => {
+      cancelMeasure.current?.()
+      cancelMeasure.current = measureCharts(
+        kind,
+        start,
+        probe,
+        (record) => setTimings((current) => ({ ...current, [kind]: record })),
+        detail,
+      )
+    },
+    [],
+  )
+
   const launch = useCallback(async () => {
-    clickedAt.current = performance.now()
-    setTiming(undefined)
+    track('run', performance.now(), runProbe(selection), 'reference + variant')
     setSelection({ a: null, b: null })
     setJobs({ reference: { phase: 'idle' }, variant: { phase: 'idle' } })
     for (const demo of DEMO_CASES) {
@@ -227,7 +241,7 @@ export function Dashboard() {
       }
     }
     void refreshHistory()
-  }, [client, loadResult, refreshHistory, rpms])
+  }, [client, loadResult, refreshHistory, rpms, selection, track])
 
   const resultA = selection.a ? (results[selection.a] ?? null) : null
   const resultB = selection.b ? (results[selection.b] ?? null) : null
@@ -240,37 +254,25 @@ export function Dashboard() {
     [resultA, resultB, axis],
   )
 
-  // Repère #46 : du clic au premier graphique lisible, puis à la comparaison complète.
-  useEffect(() => {
-    const start = clickedAt.current
-    if (start === null || !resultA) return
-    const frame = requestAnimationFrame(() => {
-      const elapsed = performance.now() - start
-      setTiming((current) => {
-        const next = current
-          ? {
-              ...current,
-              comparisonMs: resultB ? elapsed : current.comparisonMs,
-            }
-          : { firstChartMs: elapsed, comparisonMs: resultB ? elapsed : null }
-        if (next.comparisonMs !== null) {
-          clickedAt.current = null
-          window.__vtwinTimings = [...(window.__vtwinTimings ?? []), next]
-        }
-        return next
-      })
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [resultA, resultB])
-
   const choose = useCallback(
     async (slot: 'a' | 'b', runId: string | null) => {
       if (!runId) return
+      const cached = Boolean(results[runId])
+      track('open', performance.now(), openProbe(slot, runId), cached ? 'cached' : 'fetched')
       const run = history.find((item) => item.run_id === runId)
-      if (run && !results[runId]) await loadResult(run)
+      if (run && !cached) await loadResult(run)
       setSelection((current) => ({ ...current, [slot]: runId }))
     },
-    [history, loadResult, results],
+    [history, loadResult, results, track],
+  )
+
+  const changeAxis = useCallback(
+    (next: Axis) => {
+      if (next === axis) return
+      track('axis', performance.now(), axisProbe(next), next)
+      setAxis(next)
+    },
+    [axis, track],
   )
 
   const importFile = useCallback(async (file: File) => {
@@ -442,19 +444,7 @@ export function Dashboard() {
           digits={1}
           hint="60 / régime"
         />
-        <Card size="sm">
-          <CardHeader>
-            <CardDescription>Clic → premier graphique lisible</CardDescription>
-            <p className="tabular text-2xl font-semibold text-foreground">
-              {timing ? `${formatNumber(timing.firstChartMs, 0)} ms` : '—'}
-            </p>
-          </CardHeader>
-          <CardContent className="tabular text-sm text-muted-foreground">
-            {timing?.comparisonMs != null
-              ? `Comparaison complète : ${formatNumber(timing.comparisonMs, 0)} ms`
-              : 'Mesuré dans le navigateur à chaque lancement'}
-          </CardContent>
-        </Card>
+        <TimingCard timings={timings} />
       </div>
 
       <Card>
@@ -480,7 +470,7 @@ export function Dashboard() {
               variant="outline"
               size="sm"
               value={[axis]}
-              onValueChange={(value) => value[0] && setAxis(value[0] as Axis)}
+              onValueChange={(value) => value[0] && changeAxis(value[0] as Axis)}
               aria-label="Axe horizontal"
             >
               <ToggleGroupItem value="angle">Angle</ToggleGroupItem>
@@ -508,6 +498,9 @@ export function Dashboard() {
               <div className="flex flex-col gap-2">
                 <p className="text-sm font-medium">Déplacement du piston, mm</p>
                 <ComparisonChart
+                  quantity="displacement"
+                  runA={resultA?.runId ?? null}
+                  runB={resultB?.runId ?? null}
                   rows={displacementRows}
                   axis={axis}
                   unit="mm"
@@ -519,6 +512,9 @@ export function Dashboard() {
               <div className="flex flex-col gap-2">
                 <p className="text-sm font-medium">Vitesse du piston, m/s</p>
                 <ComparisonChart
+                  quantity="velocity"
+                  runA={resultA?.runId ?? null}
+                  runB={resultB?.runId ?? null}
                   rows={velocityRows}
                   axis={axis}
                   unit="m/s"
@@ -605,6 +601,29 @@ export function Dashboard() {
         hypothèses. Modèle cinématique seul, sans efforts ni usure.
       </p>
     </div>
+  )
+}
+
+function ms(value: number | null | undefined): string {
+  return value == null ? '—' : `${formatNumber(value, 0)} ms`
+}
+
+function TimingCard({ timings }: { timings: Partial<Record<TimingKind, TimingRecord>> }) {
+  const run = timings.run
+  return (
+    <Card size="sm">
+      <CardHeader>
+        <CardDescription>Clic → premier graphique lisible</CardDescription>
+        <p className="tabular text-2xl font-semibold text-foreground">
+          {run?.status === 'timeout' ? 'Délai dépassé' : ms(run?.firstChartMs)}
+        </p>
+      </CardHeader>
+      <CardContent className="tabular flex flex-col gap-1 text-sm text-muted-foreground">
+        <span>Comparaison complète : {ms(run?.completeMs)}</span>
+        <span>Ouverture d’un résultat : {ms(timings.open?.completeMs)}</span>
+        <span>Changement d’axe : {ms(timings.axis?.completeMs)}</span>
+      </CardContent>
+    </Card>
   )
 }
 
