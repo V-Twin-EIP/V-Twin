@@ -33,15 +33,21 @@ declare global {
 
 const MIN_PATH_LENGTH = 20
 
+/**
+ * A line is readable when its path has a geometry AND a visible stroke: an
+ * unresolved colour variable leaves a path in the DOM with `stroke: none`.
+ */
 function lineDrawn(chart: Element, slot: 'a' | 'b'): boolean {
   const path = chart.querySelector(`.vtwin-line-${slot} path.recharts-line-curve`)
-  return (path?.getAttribute('d')?.length ?? 0) > MIN_PATH_LENGTH
+  if (!path || (path.getAttribute('d')?.length ?? 0) <= MIN_PATH_LENGTH) return false
+  const stroke = getComputedStyle(path).stroke
+  return stroke !== 'none' && !/rgba\(0, 0, 0, 0\)|transparent/.test(stroke)
 }
 
 function charts(root: ParentNode): { displacement: Element | null; velocity: Element | null } {
   return {
-    displacement: root.querySelector('[data-chart="displacement"]'),
-    velocity: root.querySelector('[data-chart="velocity"]'),
+    displacement: root.querySelector('[data-vtwin-chart="displacement"]'),
+    velocity: root.querySelector('[data-vtwin-chart="velocity"]'),
   }
 }
 
@@ -53,7 +59,7 @@ export function runProbe(
   return () => {
     const { displacement, velocity } = charts(root)
     const fresh = (chart: Element | null, slot: 'a' | 'b') => {
-      const id = chart?.getAttribute(`data-run-${slot}`)
+      const id = chart?.getAttribute(`data-vtwin-run-${slot}`)
       return Boolean(chart && id && id !== before[slot] && lineDrawn(chart, slot))
     }
     return {
@@ -72,7 +78,9 @@ export function openProbe(slot: 'a' | 'b', runId: string, root: ParentNode = doc
   return (): ProbeState => {
     const { displacement, velocity } = charts(root)
     const shown = (chart: Element | null) =>
-      Boolean(chart && chart.getAttribute(`data-run-${slot}`) === runId && lineDrawn(chart, slot))
+      Boolean(
+        chart && chart.getAttribute(`data-vtwin-run-${slot}`) === runId && lineDrawn(chart, slot),
+      )
     return { first: shown(displacement), complete: shown(displacement) && shown(velocity) }
   }
 }
@@ -82,8 +90,10 @@ export function axisProbe(axis: string, root: ParentNode = document) {
   return (): ProbeState => {
     const { displacement, velocity } = charts(root)
     const shown = (chart: Element | null) => {
-      if (!chart || chart.getAttribute('data-axis') !== axis) return false
-      const slots = (['a', 'b'] as const).filter((slot) => chart.getAttribute(`data-run-${slot}`))
+      if (!chart || chart.getAttribute('data-vtwin-axis') !== axis) return false
+      const slots = (['a', 'b'] as const).filter((slot) =>
+        chart.getAttribute(`data-vtwin-run-${slot}`),
+      )
       return slots.length > 0 && slots.every((slot) => lineDrawn(chart, slot))
     }
     return { first: shown(displacement), complete: shown(displacement) && shown(velocity) }

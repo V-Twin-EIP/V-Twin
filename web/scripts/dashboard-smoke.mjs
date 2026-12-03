@@ -46,8 +46,14 @@ try {
   checks.same_stroke = body.includes('Run B : 86,00 mm')
   checks.double_speed = body.includes('(+100 %)')
   checks.half_period = body.includes('Run B : 15,0 ms')
+  // Four lines with a geometry and a visible stroke (an unresolved colour
+  // variable leaves the path in the DOM with stroke: none).
   checks.charts_drawn = await page.evaluate(
-    () => document.querySelectorAll('path.recharts-line-curve').length >= 4,
+    () =>
+      [...document.querySelectorAll('path.recharts-line-curve')].filter(
+        (path) =>
+          (path.getAttribute('d') ?? '').length > 20 && getComputedStyle(path).stroke !== 'none',
+      ).length >= 4,
   )
   if (args.screenshot) await page.screenshot({ path: String(args.screenshot) })
 

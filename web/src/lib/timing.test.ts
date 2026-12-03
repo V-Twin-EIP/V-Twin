@@ -14,9 +14,9 @@ function chart(quantity: string, axis: string, runs: { a?: string; b?: string },
     .join('')
   const attrs = (['a', 'b'] as const)
     .filter((slot) => runs[slot])
-    .map((slot) => `data-run-${slot}="${runs[slot]}"`)
+    .map((slot) => `data-vtwin-run-${slot}="${runs[slot]}"`)
     .join(' ')
-  return `<div data-chart="${quantity}" data-axis="${axis}" ${attrs}><svg>${lines}</svg></div>`
+  return `<div data-vtwin-chart="${quantity}" data-vtwin-axis="${axis}" ${attrs}><svg>${lines}</svg></div>`
 }
 
 function render(html: string) {
@@ -42,6 +42,12 @@ describe('chart probes', () => {
         chart('velocity', 'angle', { a: 'new-a', b: 'new-b' }),
     )
     expect(probe()).toEqual({ first: true, complete: true })
+  })
+
+  it('reject a line without a visible stroke', () => {
+    render(chart('displacement', 'angle', { a: 'x' }) + chart('velocity', 'angle', { a: 'x' }))
+    for (const path of document.querySelectorAll('path')) path.setAttribute('style', 'stroke: none')
+    expect(openProbe('a', 'x')()).toEqual({ first: false, complete: false })
   })
 
   it('require a drawn line, not only the container', () => {

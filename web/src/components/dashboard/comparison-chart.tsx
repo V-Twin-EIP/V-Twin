@@ -51,10 +51,10 @@ export function ComparisonChart({
     <ChartContainer
       config={config}
       className="aspect-auto h-72 w-full"
-      data-chart={quantity}
-      data-axis={axis}
-      data-run-a={runA ?? undefined}
-      data-run-b={runB ?? undefined}
+      data-vtwin-chart={quantity}
+      data-vtwin-axis={axis}
+      data-vtwin-run-a={runA ?? undefined}
+      data-vtwin-run-b={runB ?? undefined}
     >
       <LineChart data={rows} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
