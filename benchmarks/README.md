@@ -87,3 +87,48 @@ These are proposals from one machine and a demo workload, not adopted budgets.
 - Result reads: keep pages at 20 000 samples, and cache the verified series per run or move to a column format before raising output limits. The < 1 s exploration target holds up to about 360 000 samples on this path (354 ms).
 - Memory: the measured application group stays below 0.4 GiB without browser at the 1 M-sample limit, so the current output limit is compatible with a 16 GB machine. Confirm on Pacien's and Divin's machines before setting a cap.
 - CI: `tests/test_benchmark_runner.py` runs the reduced `--quick` campaign on every OS and checks behaviour and correctness only. No timing threshold is set, because shared runners vary.
+
+## December 3 browser campaign (#46)
+
+[Report](reports/browser-baseline-2026-12-03.md) and [raw records](reports/browser-baseline-2026-12-03.json), recorded on `raphael-m4-16gb` at commit `bc4d1ef` with no tracked change (the orchestrator `scripts/benchmark_browser.py` was committed unchanged right after the run), Google Chrome 158 headless, viewport 1440 × 900. Workload: [kinematic-demo-v1](workloads/kinematic-demo-v1.json). Reproduce with:
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+uv run --locked --extra api python scripts/benchmark_browser.py --label raphael-m4-16gb --output benchmarks/reports/browser-baseline-<date>.json
+```
+
+Add `--headed` to drive a visible Chrome window, as the protocol prefers for a reference campaign.
+
+**Path measured: the real dashboard.** Playwright clicks the actual buttons and pickers; each duration starts in the page at the user action and stops when the required lines are drawn in the DOM ([stop points](../docs/dashboard.md#browser-stop-points)). Repetitions: 3 warm-ups, then 30 launches of the two cases; after a reload, 30 opens of stored results that must be fetched, the same 30 again from the client cache, and 30 axis changes. Every attempt was correct, with no failure or timeout.
+
+| Measure | median / p95 / max | Reading |
+| :--- | :--- | :--- |
+| Click → first readable chart (reference) | 359 / 363 / 463 ms | User-perceived `run_ready_s` for one case. About 0.6 % of the 60 s target. |
+| Click → both cases drawn in both charts | 734 / 741 / 838 ms | Two runs in sequence: each pays its worker start-up. |
+| Open a stored result, fetched | 32 / 32 / 59 ms | `stored_result_ready_s`, empty client cache. Target < 1 s. |
+| Open a stored result, cached | 16 / 18 / 18 ms | Rendering only. |
+| Change the curve axis | 14 / 17 / 25 ms | `curve_change_ready_s`, cached path. Target < 1 s. |
+| Peak RSS: application group / browser group / same-tick sum | 189 / 1,099 / 1,228 MiB | 50 ms sampling of `vtwin serve` with its workers, and of every process of the dedicated Chrome profile. |
+
+Dispersion is low (standard deviation 19 ms on the launch series, 5 ms or less elsewhere), with one slower launch per series in the raw data.
+
+### Comparison with the November 12 API baseline
+
+| | API baseline, Nov 12 | Browser campaign, Dec 3 |
+| :--- | :--- | :--- |
+| Commit and OS | `e5c8ad3`, macOS 27.0 | `bc4d1ef`, macOS 27.2 |
+| Client | Python `httpx`, polls status every 10 ms | Dashboard in Chrome, polls status every 100 ms |
+| Starts | Before the POST | At the click, in the page |
+| Stops | Series decoded in Python | Reference line drawn in the displacement chart |
+| Includes rendering | No | Yes: React state, Recharts, layout and paint |
+| Median, one case | 306 ms | 359 ms |
+
+The two numbers are close because both are dominated by the worker start-up (≈ 0.3 s). The ~50 ms gap is not a rendering cost: it mixes the coarser 100 ms status polling, the browser fetch and parse, the drawing, and a different commit and OS. Neither series can be subtracted from the other span by span.
+
+### Proposals returned to #39
+
+- The click-to-chart target is met by a wide margin on this machine and workload. The remaining fixed costs are the worker start-up and the 100 ms status polling; both are candidates for #47 once the physical model makes them visible.
+- Stored-result and curve-change readiness are far below 1 s at 721 samples. Re-measure them at the output volumes the SCN-001 case will produce before adopting a budget.
+- The browser group dominates memory (≈ 1.1 GiB headless, shared pages counted). Measure it with a visible window on Pacien's integrated-graphics profile before proposing a cap.
+- Same command on Pacien's machine: `--label pacien-16gb-igpu --headed`; on Divin's: `--label divin-16gb-gtx1050ti --headed`.
