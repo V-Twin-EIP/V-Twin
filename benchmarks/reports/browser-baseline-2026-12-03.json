@@ -2,7 +2,7 @@
   "record_type": "browser_benchmark",
   "schema_version": "1.0.0",
   "protocol_version": "1.0.0",
-  "captured_at_utc": "2026-12-03T13:49:07.996745Z",
+  "captured_at_utc": "2026-12-03T13:54:58.090138Z",
   "quick": false,
   "product_baseline": false,
   "path_measured": "Browser dashboard (real clicks) \u2192 local API \u2192 spawned worker \u2192 paginated JSON series \u2192 Recharts lines drawn in the DOM",
@@ -17,7 +17,7 @@
   "environment": {
     "record_type": "environment_inventory",
     "schema_version": "1.0.0",
-    "captured_at_utc": "2026-12-03T13:49:46.836496+00:00",
+    "captured_at_utc": "2026-12-03T13:55:37.313995+00:00",
     "machine_label": "raphael-m4-16gb",
     "hardware": {
       "os": "Darwin",
@@ -41,7 +41,7 @@
       }
     },
     "source": {
-      "commit": "bc4d1efedea43c8633d74e29f908bc1d0ac25923",
+      "commit": "c90560dab0dca7151e9917197d750d9fdf8b8a8a",
       "worktree_dirty": true,
       "lockfiles_sha256": {
         "uv.lock": "e8239d1cf98c2b383c630ec8b1a2eab80d161aa96a48f97e384b14f6ef60f8e6",
@@ -69,7 +69,7 @@
     "reference_machine_qualified": false
   },
   "source": {
-    "commit": "bc4d1efedea43c8633d74e29f908bc1d0ac25923",
+    "commit": "c90560dab0dca7151e9917197d750d9fdf8b8a8a",
     "tracked_changes": false
   },
   "python": "3.13.16",
@@ -85,66 +85,66 @@
   "summary": {
     "run_first": {
       "count": 30,
-      "median": 358.95000000018626,
-      "p95_nearest_rank": 363.29999999981374,
-      "minimum": 356.40000000037253,
-      "maximum": 463,
-      "stdev": 19.022739266351113
+      "median": 362.34999999962747,
+      "p95_nearest_rank": 468.09999999962747,
+      "minimum": 355.8999999994412,
+      "maximum": 494.90000000037253,
+      "stdev": 35.57302041722582
     },
     "run_complete": {
       "count": 30,
-      "median": 733.8999999994412,
-      "p95_nearest_rank": 741,
-      "minimum": 730.7000000001863,
-      "maximum": 837.8999999994412,
-      "stdev": 19.057367718671948
+      "median": 741.3499999996275,
+      "p95_nearest_rank": 877.1000000005588,
+      "minimum": 730.0999999996275,
+      "maximum": 957.5999999996275,
+      "stdev": 52.81131496662956
     },
     "open_fetched": {
       "count": 30,
-      "median": 31.700000000186265,
-      "p95_nearest_rank": 32.299999999813735,
-      "minimum": 30.800000000745058,
-      "maximum": 59,
-      "stdev": 4.9949963468890815
+      "median": 31.59999999962747,
+      "p95_nearest_rank": 32.5,
+      "minimum": 31,
+      "maximum": 62.59999999962747,
+      "stdev": 5.663962505534509
     },
     "open_cached": {
       "count": 30,
-      "median": 15.550000000279397,
-      "p95_nearest_rank": 17.59999999962747,
-      "minimum": 14.599999999627471,
-      "maximum": 17.700000000186265,
-      "stdev": 0.8405047745034154
+      "median": 15.799999999813735,
+      "p95_nearest_rank": 17.299999999813735,
+      "minimum": 14.799999999813735,
+      "maximum": 17.40000000037253,
+      "stdev": 0.6876914572126929
     },
     "axis": {
       "count": 30,
-      "median": 14.400000000372529,
-      "p95_nearest_rank": 17.09999999962747,
+      "median": 14.5,
+      "p95_nearest_rank": 16.700000000186265,
       "minimum": 13.5,
-      "maximum": 25.09999999962747,
-      "stdev": 2.0955453573184455
+      "maximum": 17.40000000037253,
+      "stdev": 0.9200199898104009
     }
   },
   "memory": {
     "interval_s": 0.05,
-    "samples": 556,
-    "collection_errors": 5,
+    "samples": 553,
+    "collection_errors": 0,
     "groups": {
       "app": "vtwin serve process and descendants (spawned workers)",
       "browser": "Chrome processes of the dedicated benchmark profile"
     },
     "idle_before_browser": {
       "samples": 14,
-      "peak_app_rss_bytes": 100024320,
+      "peak_app_rss_bytes": 100106240,
       "peak_browser_rss_bytes": 0,
-      "peak_sum_rss_bytes": 100024320,
+      "peak_sum_rss_bytes": 100106240,
       "max_app_processes": 1,
       "max_browser_processes": 0
     },
     "campaign": {
-      "samples": 556,
-      "peak_app_rss_bytes": 198279168,
-      "peak_browser_rss_bytes": 1152466944,
-      "peak_sum_rss_bytes": 1287733248,
+      "samples": 553,
+      "peak_app_rss_bytes": 198508544,
+      "peak_browser_rss_bytes": 1163149312,
+      "peak_sum_rss_bytes": 1247100928,
       "max_app_processes": 4,
       "max_browser_processes": 9
     }
@@ -167,22 +167,22 @@
       {
         "index": 0,
         "warmup": true,
-        "wallStart": 1796305750592,
-        "wallEnd": 1796305751480,
+        "wallStart": 1796306100186,
+        "wallEnd": 1796306101067,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:10.632Z",
-          "firstChartMs": 424.20000000018626,
-          "completeMs": 804.7999999998137,
+          "startedAt": "2026-12-03T13:55:00.223Z",
+          "firstChartMs": 416.20000000018626,
+          "completeMs": 803.2000000001863,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 13,
-          "peak_app_rss_bytes": 197869568,
-          "peak_browser_rss_bytes": 971325440,
-          "peak_sum_rss_bytes": 1131167744,
+          "peak_app_rss_bytes": 198295552,
+          "peak_browser_rss_bytes": 985219072,
+          "peak_sum_rss_bytes": 1133166592,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -190,22 +190,22 @@
       {
         "index": 1,
         "warmup": true,
-        "wallStart": 1796305751480,
-        "wallEnd": 1796305752291,
+        "wallStart": 1796306101067,
+        "wallEnd": 1796306101997,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:11.517Z",
-          "firstChartMs": 363.5,
-          "completeMs": 740.1000000005588,
+          "startedAt": "2026-12-03T13:55:01.104Z",
+          "firstChartMs": 470.79999999981374,
+          "completeMs": 852.4000000003725,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 197804032,
-          "peak_browser_rss_bytes": 1000226816,
-          "peak_sum_rss_bytes": 1189003264,
+          "samples": 13,
+          "peak_app_rss_bytes": 198246400,
+          "peak_browser_rss_bytes": 1000783872,
+          "peak_sum_rss_bytes": 1198718976,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -213,22 +213,22 @@
       {
         "index": 2,
         "warmup": true,
-        "wallStart": 1796305752292,
-        "wallEnd": 1796305753088,
+        "wallStart": 1796306102002,
+        "wallEnd": 1796306102823,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:12.317Z",
-          "firstChartMs": 360.6000000005588,
-          "completeMs": 737.2000000001863,
+          "startedAt": "2026-12-03T13:55:02.038Z",
+          "firstChartMs": 365.20000000018626,
+          "completeMs": 745.7000000001863,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 195870720,
-          "peak_browser_rss_bytes": 1031438336,
-          "peak_sum_rss_bytes": 1204535296,
+          "peak_app_rss_bytes": 198344704,
+          "peak_browser_rss_bytes": 1012170752,
+          "peak_sum_rss_bytes": 1204060160,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -236,22 +236,22 @@
       {
         "index": 3,
         "warmup": false,
-        "wallStart": 1796305753089,
-        "wallEnd": 1796305753887,
+        "wallStart": 1796306102824,
+        "wallEnd": 1796306103635,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:13.117Z",
-          "firstChartMs": 361.79999999981374,
-          "completeMs": 736.9000000003725,
+          "startedAt": "2026-12-03T13:55:02.854Z",
+          "firstChartMs": 362.29999999981374,
+          "completeMs": 743.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 11,
-          "peak_app_rss_bytes": 198033408,
-          "peak_browser_rss_bytes": 1035272192,
-          "peak_sum_rss_bytes": 1232879616,
+          "peak_app_rss_bytes": 196296704,
+          "peak_browser_rss_bytes": 1035681792,
+          "peak_sum_rss_bytes": 1231716352,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -259,22 +259,22 @@
       {
         "index": 4,
         "warmup": false,
-        "wallStart": 1796305753889,
-        "wallEnd": 1796305754683,
+        "wallStart": 1796306103636,
+        "wallEnd": 1796306104565,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:13.917Z",
-          "firstChartMs": 360.59999999962747,
-          "completeMs": 734.2999999998137,
+          "startedAt": "2026-12-03T13:55:03.671Z",
+          "firstChartMs": 367,
+          "completeMs": 857.0999999996275,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 198246400,
-          "peak_browser_rss_bytes": 1047429120,
-          "peak_sum_rss_bytes": 1237368832,
+          "samples": 13,
+          "peak_app_rss_bytes": 198443008,
+          "peak_browser_rss_bytes": 1039106048,
+          "peak_sum_rss_bytes": 1236811776,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -282,22 +282,22 @@
       {
         "index": 5,
         "warmup": false,
-        "wallStart": 1796305754683,
-        "wallEnd": 1796305755483,
+        "wallStart": 1796306104567,
+        "wallEnd": 1796306105391,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:14.717Z",
-          "firstChartMs": 360.29999999981374,
-          "completeMs": 732.9000000003725,
+          "startedAt": "2026-12-03T13:55:04.604Z",
+          "firstChartMs": 366.29999999981374,
+          "completeMs": 746.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 195952640,
-          "peak_browser_rss_bytes": 1052180480,
-          "peak_sum_rss_bytes": 1247379456,
+          "peak_app_rss_bytes": 198508544,
+          "peak_browser_rss_bytes": 1048412160,
+          "peak_sum_rss_bytes": 1246281728,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -305,22 +305,22 @@
       {
         "index": 6,
         "warmup": false,
-        "wallStart": 1796305755485,
-        "wallEnd": 1796305756283,
+        "wallStart": 1796306105391,
+        "wallEnd": 1796306106417,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:15.517Z",
-          "firstChartMs": 358.80000000074506,
-          "completeMs": 731.6000000005588,
+          "startedAt": "2026-12-03T13:55:05.421Z",
+          "firstChartMs": 468.09999999962747,
+          "completeMs": 957.5999999996275,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 11,
-          "peak_app_rss_bytes": 197902336,
-          "peak_browser_rss_bytes": 1053818880,
-          "peak_sum_rss_bytes": 1251311616,
+          "samples": 14,
+          "peak_app_rss_bytes": 198475776,
+          "peak_browser_rss_bytes": 1049100288,
+          "peak_sum_rss_bytes": 1247100928,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -328,22 +328,22 @@
       {
         "index": 7,
         "warmup": false,
-        "wallStart": 1796305756293,
-        "wallEnd": 1796305757085,
+        "wallStart": 1796306106417,
+        "wallEnd": 1796306107238,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:16.317Z",
-          "firstChartMs": 358.90000000037253,
-          "completeMs": 734.2999999998137,
+          "startedAt": "2026-12-03T13:55:06.454Z",
+          "firstChartMs": 364.59999999962747,
+          "completeMs": 744.3999999994412,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198197248,
-          "peak_browser_rss_bytes": 1057423360,
-          "peak_sum_rss_bytes": 1255178240,
+          "peak_app_rss_bytes": 180633600,
+          "peak_browser_rss_bytes": 922632192,
+          "peak_sum_rss_bytes": 1101643776,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -351,22 +351,22 @@
       {
         "index": 8,
         "warmup": false,
-        "wallStart": 1796305757086,
-        "wallEnd": 1796305757884,
+        "wallStart": 1796306107247,
+        "wallEnd": 1796306108058,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:17.118Z",
-          "firstChartMs": 357.8999999994412,
-          "completeMs": 731.5999999996275,
+          "startedAt": "2026-12-03T13:55:07.271Z",
+          "firstChartMs": 364.59999999962747,
+          "completeMs": 746.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 193921024,
-          "peak_browser_rss_bytes": 1066024960,
-          "peak_sum_rss_bytes": 1258766336,
+          "samples": 11,
+          "peak_app_rss_bytes": 180469760,
+          "peak_browser_rss_bytes": 927645696,
+          "peak_sum_rss_bytes": 1107542016,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -374,22 +374,22 @@
       {
         "index": 9,
         "warmup": false,
-        "wallStart": 1796305757892,
-        "wallEnd": 1796305758688,
+        "wallStart": 1796306108058,
+        "wallEnd": 1796306108873,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:17.918Z",
-          "firstChartMs": 360.29999999981374,
-          "completeMs": 735,
+          "startedAt": "2026-12-03T13:55:08.088Z",
+          "firstChartMs": 362.40000000037253,
+          "completeMs": 743.9000000003725,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 196755456,
-          "peak_browser_rss_bytes": 1070678016,
-          "peak_sum_rss_bytes": 1264336896,
+          "peak_app_rss_bytes": 155205632,
+          "peak_browser_rss_bytes": 943407104,
+          "peak_sum_rss_bytes": 1094074368,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -397,22 +397,22 @@
       {
         "index": 10,
         "warmup": false,
-        "wallStart": 1796305758688,
-        "wallEnd": 1796305759484,
+        "wallStart": 1796306108875,
+        "wallEnd": 1796306109708,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:18.717Z",
-          "firstChartMs": 357.30000000074506,
-          "completeMs": 733.6000000005588,
+          "startedAt": "2026-12-03T13:55:08.921Z",
+          "firstChartMs": 365.6000000005588,
+          "completeMs": 746.4000000003725,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 11,
-          "peak_app_rss_bytes": 197918720,
-          "peak_browser_rss_bytes": 1071235072,
-          "peak_sum_rss_bytes": 1268711424,
+          "samples": 12,
+          "peak_app_rss_bytes": 157696000,
+          "peak_browser_rss_bytes": 953352192,
+          "peak_sum_rss_bytes": 1110900736,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -420,45 +420,45 @@
       {
         "index": 11,
         "warmup": false,
-        "wallStart": 1796305759487,
-        "wallEnd": 1796305760283,
+        "wallStart": 1796306109708,
+        "wallEnd": 1796306110547,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:19.517Z",
-          "firstChartMs": 359.69999999925494,
-          "completeMs": 732.6999999992549,
+          "startedAt": "2026-12-03T13:55:09.738Z",
+          "firstChartMs": 361.70000000018626,
+          "completeMs": 745.5999999996275,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 198262784,
-          "peak_browser_rss_bytes": 1072054272,
-          "peak_sum_rss_bytes": 1269841920,
-          "max_app_processes": 4,
+          "samples": 11,
+          "peak_app_rss_bytes": 157958144,
+          "peak_browser_rss_bytes": 955629568,
+          "peak_sum_rss_bytes": 1113145344,
+          "max_app_processes": 3,
           "max_browser_processes": 8
         }
       },
       {
         "index": 12,
         "warmup": false,
-        "wallStart": 1796305760284,
-        "wallEnd": 1796305761080,
+        "wallStart": 1796306110548,
+        "wallEnd": 1796306111374,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:20.317Z",
-          "firstChartMs": 358.79999999981374,
-          "completeMs": 730.7000000001863,
+          "startedAt": "2026-12-03T13:55:10.589Z",
+          "firstChartMs": 366.6000000005588,
+          "completeMs": 749.2000000001863,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198115328,
-          "peak_browser_rss_bytes": 1072693248,
-          "peak_sum_rss_bytes": 1270595584,
+          "peak_app_rss_bytes": 157728768,
+          "peak_browser_rss_bytes": 956121088,
+          "peak_sum_rss_bytes": 1112539136,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -466,45 +466,45 @@
       {
         "index": 13,
         "warmup": false,
-        "wallStart": 1796305761083,
-        "wallEnd": 1796305761883,
+        "wallStart": 1796306111375,
+        "wallEnd": 1796306112189,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:21.117Z",
-          "firstChartMs": 357.5,
-          "completeMs": 732.7000000001863,
+          "startedAt": "2026-12-03T13:55:11.404Z",
+          "firstChartMs": 364,
+          "completeMs": 745.8999999994412,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 196116480,
-          "peak_browser_rss_bytes": 1077149696,
-          "peak_sum_rss_bytes": 1272758272,
-          "max_app_processes": 3,
+          "peak_app_rss_bytes": 160382976,
+          "peak_browser_rss_bytes": 958529536,
+          "peak_sum_rss_bytes": 1116618752,
+          "max_app_processes": 4,
           "max_browser_processes": 8
         }
       },
       {
         "index": 14,
         "warmup": false,
-        "wallStart": 1796305761884,
-        "wallEnd": 1796305762693,
+        "wallStart": 1796306112191,
+        "wallEnd": 1796306113162,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:21.917Z",
-          "firstChartMs": 358.09999999962747,
-          "completeMs": 732.7999999998137,
+          "startedAt": "2026-12-03T13:55:12.245Z",
+          "firstChartMs": 494.90000000037253,
+          "completeMs": 877.1000000005588,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 11,
-          "peak_app_rss_bytes": 197541888,
-          "peak_browser_rss_bytes": 1077936128,
-          "peak_sum_rss_bytes": 1274757120,
+          "samples": 13,
+          "peak_app_rss_bytes": 158023680,
+          "peak_browser_rss_bytes": 959725568,
+          "peak_sum_rss_bytes": 1117503488,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -512,22 +512,22 @@
       {
         "index": 15,
         "warmup": false,
-        "wallStart": 1796305762695,
-        "wallEnd": 1796305763487,
+        "wallStart": 1796306113162,
+        "wallEnd": 1796306113967,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:22.717Z",
-          "firstChartMs": 357.79999999981374,
-          "completeMs": 735.0999999996275,
+          "startedAt": "2026-12-03T13:55:13.187Z",
+          "firstChartMs": 361.80000000074506,
+          "completeMs": 743.1000000005588,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 198017024,
-          "peak_browser_rss_bytes": 1078673408,
-          "peak_sum_rss_bytes": 1276592128,
+          "samples": 11,
+          "peak_app_rss_bytes": 157958144,
+          "peak_browser_rss_bytes": 960675840,
+          "peak_sum_rss_bytes": 1118453760,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -535,22 +535,22 @@
       {
         "index": 16,
         "warmup": false,
-        "wallStart": 1796305763488,
-        "wallEnd": 1796305764285,
+        "wallStart": 1796306113970,
+        "wallEnd": 1796306114889,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:23.517Z",
-          "firstChartMs": 356.40000000037253,
-          "completeMs": 732.5999999996275,
+          "startedAt": "2026-12-03T13:55:14.003Z",
+          "firstChartMs": 467.69999999925494,
+          "completeMs": 847.0999999996275,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 198180864,
-          "peak_browser_rss_bytes": 1079803904,
-          "peak_sum_rss_bytes": 1277214720,
+          "samples": 13,
+          "peak_app_rss_bytes": 157925376,
+          "peak_browser_rss_bytes": 966377472,
+          "peak_sum_rss_bytes": 1124188160,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -558,22 +558,22 @@
       {
         "index": 17,
         "warmup": false,
-        "wallStart": 1796305764294,
-        "wallEnd": 1796305765091,
+        "wallStart": 1796306114890,
+        "wallEnd": 1796306115688,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:24.316Z",
-          "firstChartMs": 361.1000000005588,
-          "completeMs": 739.4000000003725,
+          "startedAt": "2026-12-03T13:55:14.920Z",
+          "firstChartMs": 359.40000000037253,
+          "completeMs": 735.7999999998137,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198082560,
-          "peak_browser_rss_bytes": 1080524800,
-          "peak_sum_rss_bytes": 1278590976,
+          "peak_app_rss_bytes": 158040064,
+          "peak_browser_rss_bytes": 967360512,
+          "peak_sum_rss_bytes": 1125007360,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -581,22 +581,22 @@
       {
         "index": 18,
         "warmup": false,
-        "wallStart": 1796305765091,
-        "wallEnd": 1796305765883,
+        "wallStart": 1796306115701,
+        "wallEnd": 1796306116509,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:25.117Z",
-          "firstChartMs": 356.79999999981374,
-          "completeMs": 732.5999999996275,
+          "startedAt": "2026-12-03T13:55:15.736Z",
+          "firstChartMs": 360.90000000037253,
+          "completeMs": 736.9000000003725,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 195280896,
-          "peak_browser_rss_bytes": 1081376768,
-          "peak_sum_rss_bytes": 1276248064,
+          "samples": 11,
+          "peak_app_rss_bytes": 158023680,
+          "peak_browser_rss_bytes": 972619776,
+          "peak_sum_rss_bytes": 1130627072,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -604,22 +604,22 @@
       {
         "index": 19,
         "warmup": false,
-        "wallStart": 1796305765885,
-        "wallEnd": 1796305766687,
+        "wallStart": 1796306116510,
+        "wallEnd": 1796306117302,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:25.917Z",
-          "firstChartMs": 360.90000000037253,
-          "completeMs": 736.4000000003725,
+          "startedAt": "2026-12-03T13:55:16.536Z",
+          "firstChartMs": 357.1000000005588,
+          "completeMs": 732.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 11,
-          "peak_app_rss_bytes": 198230016,
-          "peak_browser_rss_bytes": 1082097664,
-          "peak_sum_rss_bytes": 1279950848,
+          "samples": 12,
+          "peak_app_rss_bytes": 158220288,
+          "peak_browser_rss_bytes": 973209600,
+          "peak_sum_rss_bytes": 1131249664,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -627,22 +627,22 @@
       {
         "index": 20,
         "warmup": false,
-        "wallStart": 1796305766689,
-        "wallEnd": 1796305767482,
+        "wallStart": 1796306117303,
+        "wallEnd": 1796306118108,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:26.717Z",
-          "firstChartMs": 358,
-          "completeMs": 731.6000000005588,
+          "startedAt": "2026-12-03T13:55:17.336Z",
+          "firstChartMs": 359.20000000018626,
+          "completeMs": 736.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 198279168,
-          "peak_browser_rss_bytes": 1083031552,
-          "peak_sum_rss_bytes": 1280737280,
+          "samples": 11,
+          "peak_app_rss_bytes": 155959296,
+          "peak_browser_rss_bytes": 974487552,
+          "peak_sum_rss_bytes": 1130381312,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -650,22 +650,22 @@
       {
         "index": 21,
         "warmup": false,
-        "wallStart": 1796305767492,
-        "wallEnd": 1796305768287,
+        "wallStart": 1796306118109,
+        "wallEnd": 1796306118906,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:27.517Z",
-          "firstChartMs": 360.79999999981374,
-          "completeMs": 736.7999999998137,
+          "startedAt": "2026-12-03T13:55:18.137Z",
+          "firstChartMs": 356.70000000018626,
+          "completeMs": 731.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198066176,
-          "peak_browser_rss_bytes": 1083719680,
-          "peak_sum_rss_bytes": 1281687552,
+          "peak_app_rss_bytes": 158105600,
+          "peak_browser_rss_bytes": 975683584,
+          "peak_sum_rss_bytes": 1133346816,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -673,22 +673,22 @@
       {
         "index": 22,
         "warmup": false,
-        "wallStart": 1796305768288,
-        "wallEnd": 1796305769084,
+        "wallStart": 1796306118907,
+        "wallEnd": 1796306119729,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:28.316Z",
-          "firstChartMs": 358.29999999981374,
-          "completeMs": 732.7999999998137,
+          "startedAt": "2026-12-03T13:55:18.953Z",
+          "firstChartMs": 361.79999999981374,
+          "completeMs": 740.8999999994412,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 196050944,
-          "peak_browser_rss_bytes": 1084817408,
-          "peak_sum_rss_bytes": 1280016384,
+          "peak_app_rss_bytes": 158105600,
+          "peak_browser_rss_bytes": 976683008,
+          "peak_sum_rss_bytes": 1134755840,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -696,22 +696,22 @@
       {
         "index": 23,
         "warmup": false,
-        "wallStart": 1796305769086,
-        "wallEnd": 1796305769887,
+        "wallStart": 1796306119731,
+        "wallEnd": 1796306120526,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:29.117Z",
-          "firstChartMs": 360.90000000037253,
-          "completeMs": 735.6000000005588,
+          "startedAt": "2026-12-03T13:55:19.753Z",
+          "firstChartMs": 359.3999999994412,
+          "completeMs": 735.6999999992549,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 11,
-          "peak_app_rss_bytes": 197935104,
-          "peak_browser_rss_bytes": 1085014016,
-          "peak_sum_rss_bytes": 1282818048,
+          "samples": 12,
+          "peak_app_rss_bytes": 158269440,
+          "peak_browser_rss_bytes": 979107840,
+          "peak_sum_rss_bytes": 1136508928,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -719,22 +719,22 @@
       {
         "index": 24,
         "warmup": false,
-        "wallStart": 1796305769888,
-        "wallEnd": 1796305770684,
+        "wallStart": 1796306120535,
+        "wallEnd": 1796306121346,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:29.917Z",
-          "firstChartMs": 357.20000000018626,
-          "completeMs": 733.3999999994412,
+          "startedAt": "2026-12-03T13:55:20.569Z",
+          "firstChartMs": 362.70000000018626,
+          "completeMs": 741,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 198131712,
-          "peak_browser_rss_bytes": 1086701568,
-          "peak_sum_rss_bytes": 1284472832,
+          "samples": 11,
+          "peak_app_rss_bytes": 158089216,
+          "peak_browser_rss_bytes": 979714048,
+          "peak_sum_rss_bytes": 1137721344,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -742,45 +742,45 @@
       {
         "index": 25,
         "warmup": false,
-        "wallStart": 1796305770685,
-        "wallEnd": 1796305771486,
+        "wallStart": 1796306121347,
+        "wallEnd": 1796306122139,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:30.716Z",
-          "firstChartMs": 359.29999999981374,
-          "completeMs": 735.5999999996275,
+          "startedAt": "2026-12-03T13:55:21.370Z",
+          "firstChartMs": 356.90000000037253,
+          "completeMs": 733.7999999998137,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198066176,
-          "peak_browser_rss_bytes": 1087700992,
-          "peak_sum_rss_bytes": 1285750784,
-          "max_app_processes": 3,
+          "peak_app_rss_bytes": 161693696,
+          "peak_browser_rss_bytes": 980238336,
+          "peak_sum_rss_bytes": 1141456896,
+          "max_app_processes": 4,
           "max_browser_processes": 8
         }
       },
       {
         "index": 26,
         "warmup": false,
-        "wallStart": 1796305771488,
-        "wallEnd": 1796305772284,
+        "wallStart": 1796306122140,
+        "wallEnd": 1796306122962,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:31.516Z",
-          "firstChartMs": 358.29999999981374,
-          "completeMs": 734.7999999998137,
+          "startedAt": "2026-12-03T13:55:22.186Z",
+          "firstChartMs": 363.09999999962747,
+          "completeMs": 740,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 11,
-          "peak_app_rss_bytes": 196198400,
-          "peak_browser_rss_bytes": 1088045056,
-          "peak_sum_rss_bytes": 1284096000,
+          "samples": 12,
+          "peak_app_rss_bytes": 158334976,
+          "peak_browser_rss_bytes": 980500480,
+          "peak_sum_rss_bytes": 1138835456,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -788,22 +788,22 @@
       {
         "index": 27,
         "warmup": false,
-        "wallStart": 1796305772296,
-        "wallEnd": 1796305773103,
+        "wallStart": 1796306122963,
+        "wallEnd": 1796306123761,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:32.333Z",
-          "firstChartMs": 360.20000000018626,
-          "completeMs": 733.8999999994412,
+          "startedAt": "2026-12-03T13:55:22.986Z",
+          "firstChartMs": 358,
+          "completeMs": 736.7999999998137,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 11,
-          "peak_app_rss_bytes": 197427200,
-          "peak_browser_rss_bytes": 1088405504,
-          "peak_sum_rss_bytes": 1285816320,
+          "peak_app_rss_bytes": 156762112,
+          "peak_browser_rss_bytes": 980975616,
+          "peak_sum_rss_bytes": 1137426432,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -811,22 +811,22 @@
       {
         "index": 28,
         "warmup": false,
-        "wallStart": 1796305773103,
-        "wallEnd": 1796305773898,
+        "wallStart": 1796306123762,
+        "wallEnd": 1796306124580,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:33.133Z",
-          "firstChartMs": 359.8999999994412,
-          "completeMs": 733.8999999994412,
+          "startedAt": "2026-12-03T13:55:23.803Z",
+          "firstChartMs": 362.3999999994412,
+          "completeMs": 740.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198066176,
-          "peak_browser_rss_bytes": 1089060864,
-          "peak_sum_rss_bytes": 1286979584,
+          "peak_app_rss_bytes": 158482432,
+          "peak_browser_rss_bytes": 981417984,
+          "peak_sum_rss_bytes": 1139884032,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -834,22 +834,22 @@
       {
         "index": 29,
         "warmup": false,
-        "wallStart": 1796305773910,
-        "wallEnd": 1796305774702,
+        "wallStart": 1796306124581,
+        "wallEnd": 1796306125371,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:33.933Z",
-          "firstChartMs": 359,
-          "completeMs": 732.8999999994412,
+          "startedAt": "2026-12-03T13:55:24.603Z",
+          "firstChartMs": 355.8999999994412,
+          "completeMs": 730.0999999996275,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 198098944,
-          "peak_browser_rss_bytes": 1089699840,
-          "peak_sum_rss_bytes": 1287733248,
+          "peak_app_rss_bytes": 158318592,
+          "peak_browser_rss_bytes": 982548480,
+          "peak_sum_rss_bytes": 1140113408,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -857,22 +857,22 @@
       {
         "index": 30,
         "warmup": false,
-        "wallStart": 1796305774702,
-        "wallEnd": 1796305775507,
+        "wallStart": 1796306125372,
+        "wallEnd": 1796306126181,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:34.733Z",
-          "firstChartMs": 363.29999999981374,
-          "completeMs": 741,
+          "startedAt": "2026-12-03T13:55:25.403Z",
+          "firstChartMs": 361.79999999981374,
+          "completeMs": 741.6999999992549,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 196083712,
-          "peak_browser_rss_bytes": 1086914560,
-          "peak_sum_rss_bytes": 1282113536,
+          "peak_app_rss_bytes": 155942912,
+          "peak_browser_rss_bytes": 985317376,
+          "peak_sum_rss_bytes": 1141080064,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -880,45 +880,45 @@
       {
         "index": 31,
         "warmup": false,
-        "wallStart": 1796305775508,
-        "wallEnd": 1796305776325,
+        "wallStart": 1796306126182,
+        "wallEnd": 1796306126970,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:35.550Z",
-          "firstChartMs": 358.09999999962747,
-          "completeMs": 738.2000000001863,
+          "startedAt": "2026-12-03T13:55:26.203Z",
+          "firstChartMs": 356.20000000018626,
+          "completeMs": 731.5,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
-          "samples": 12,
-          "peak_app_rss_bytes": 196820992,
-          "peak_browser_rss_bytes": 1087488000,
-          "peak_sum_rss_bytes": 1284259840,
-          "max_app_processes": 3,
+          "samples": 11,
+          "peak_app_rss_bytes": 159301632,
+          "peak_browser_rss_bytes": 999751680,
+          "peak_sum_rss_bytes": 1158889472,
+          "max_app_processes": 4,
           "max_browser_processes": 8
         }
       },
       {
         "index": 32,
         "warmup": false,
-        "wallStart": 1796305776325,
-        "wallEnd": 1796305777223,
+        "wallStart": 1796306126972,
+        "wallEnd": 1796306127796,
         "record": {
           "kind": "run",
-          "startedAt": "2026-12-03T13:49:36.353Z",
-          "firstChartMs": 463,
-          "completeMs": 837.8999999994412,
+          "startedAt": "2026-12-03T13:55:27.019Z",
+          "firstChartMs": 363.19999999925494,
+          "completeMs": 740.2999999998137,
           "status": "ok",
           "detail": "reference + variant"
         },
         "correct": true,
         "memory": {
           "samples": 12,
-          "peak_app_rss_bytes": 178946048,
-          "peak_browser_rss_bytes": 1090551808,
-          "peak_sum_rss_bytes": 1255653376,
+          "peak_app_rss_bytes": 158318592,
+          "peak_browser_rss_bytes": 1000341504,
+          "peak_sum_rss_bytes": 1158660096,
           "max_app_processes": 3,
           "max_browser_processes": 8
         }
@@ -927,58 +927,43 @@
     "opens": [
       {
         "index": 0,
-        "runId": "run-20261203T134936Z-dcd17d46",
+        "runId": "run-20261203T135527Z-80db7cf5",
         "expected": "fetched",
-        "wallStart": 1796305777296,
-        "wallEnd": 1796305777443,
+        "wallStart": 1796306127862,
+        "wallEnd": 1796306128034,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:37.367Z",
-          "firstChartMs": 59,
-          "completeMs": 59,
+          "startedAt": "2026-12-03T13:55:27.953Z",
+          "firstChartMs": 62.59999999962747,
+          "completeMs": 62.59999999962747,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
         "index": 1,
-        "runId": "run-20261203T134936Z-9237d60a",
+        "runId": "run-20261203T135527Z-2e9dc8e9",
         "expected": "fetched",
-        "wallStart": 1796305777444,
-        "wallEnd": 1796305777562,
+        "wallStart": 1796306128035,
+        "wallEnd": 1796306128168,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:37.517Z",
-          "firstChartMs": 31.200000000186265,
-          "completeMs": 31.200000000186265,
+          "startedAt": "2026-12-03T13:55:28.120Z",
+          "firstChartMs": 32.09999999962747,
+          "completeMs": 32.09999999962747,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
         "index": 2,
-        "runId": "run-20261203T134935Z-f2ec6b29",
+        "runId": "run-20261203T135526Z-7518bde1",
         "expected": "fetched",
-        "wallStart": 1796305777564,
-        "wallEnd": 1796305777696,
+        "wallStart": 1796306128169,
+        "wallEnd": 1796306128300,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:37.650Z",
-          "firstChartMs": 31.800000000745058,
-          "completeMs": 31.800000000745058,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 3,
-        "runId": "run-20261203T134935Z-4a7723c0",
-        "expected": "fetched",
-        "wallStart": 1796305777698,
-        "wallEnd": 1796305777811,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:37.767Z",
+          "startedAt": "2026-12-03T13:55:28.253Z",
           "firstChartMs": 31.59999999962747,
           "completeMs": 31.59999999962747,
           "status": "ok",
@@ -986,14 +971,44 @@
         }
       },
       {
-        "index": 4,
-        "runId": "run-20261203T134935Z-3955321e",
+        "index": 3,
+        "runId": "run-20261203T135526Z-215e8611",
         "expected": "fetched",
-        "wallStart": 1796305777813,
-        "wallEnd": 1796305777927,
+        "wallStart": 1796306128301,
+        "wallEnd": 1796306128415,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:37.883Z",
+          "startedAt": "2026-12-03T13:55:28.370Z",
+          "firstChartMs": 31.699999999254942,
+          "completeMs": 31.699999999254942,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 4,
+        "runId": "run-20261203T135525Z-97dafdec",
+        "expected": "fetched",
+        "wallStart": 1796306128416,
+        "wallEnd": 1796306128531,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.487Z",
+          "firstChartMs": 31.199999999254942,
+          "completeMs": 31.199999999254942,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 5,
+        "runId": "run-20261203T135525Z-4e39d77e",
+        "expected": "fetched",
+        "wallStart": 1796306128532,
+        "wallEnd": 1796306128651,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.603Z",
           "firstChartMs": 31.5,
           "completeMs": 31.5,
           "status": "ok",
@@ -1001,29 +1016,44 @@
         }
       },
       {
-        "index": 5,
-        "runId": "run-20261203T134934Z-d3f84697",
+        "index": 6,
+        "runId": "run-20261203T135524Z-d737eddd",
         "expected": "fetched",
-        "wallStart": 1796305777929,
-        "wallEnd": 1796305778044,
+        "wallStart": 1796306128651,
+        "wallEnd": 1796306128765,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.000Z",
-          "firstChartMs": 31.600000000558794,
-          "completeMs": 31.600000000558794,
+          "startedAt": "2026-12-03T13:55:28.720Z",
+          "firstChartMs": 31.5,
+          "completeMs": 31.5,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
-        "index": 6,
-        "runId": "run-20261203T134934Z-2f279aa8",
+        "index": 7,
+        "runId": "run-20261203T135524Z-af9df2ec",
         "expected": "fetched",
-        "wallStart": 1796305778046,
-        "wallEnd": 1796305778163,
+        "wallStart": 1796306128766,
+        "wallEnd": 1796306128882,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.117Z",
+          "startedAt": "2026-12-03T13:55:28.837Z",
+          "firstChartMs": 31.09999999962747,
+          "completeMs": 31.09999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 8,
+        "runId": "run-20261203T135524Z-45ad4380",
+        "expected": "fetched",
+        "wallStart": 1796306128885,
+        "wallEnd": 1796306128998,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.953Z",
           "firstChartMs": 31.59999999962747,
           "completeMs": 31.59999999962747,
           "status": "ok",
@@ -1031,14 +1061,149 @@
         }
       },
       {
-        "index": 7,
-        "runId": "run-20261203T134933Z-d3081959",
+        "index": 9,
+        "runId": "run-20261203T135523Z-54264343",
         "expected": "fetched",
-        "wallStart": 1796305778163,
-        "wallEnd": 1796305778279,
+        "wallStart": 1796306129000,
+        "wallEnd": 1796306129116,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.234Z",
+          "startedAt": "2026-12-03T13:55:29.070Z",
+          "firstChartMs": 31.299999999813735,
+          "completeMs": 31.299999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 10,
+        "runId": "run-20261203T135523Z-0c1adbfc",
+        "expected": "fetched",
+        "wallStart": 1796306129117,
+        "wallEnd": 1796306129235,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.186Z",
+          "firstChartMs": 31.700000000186265,
+          "completeMs": 31.700000000186265,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 11,
+        "runId": "run-20261203T135522Z-b6eaf631",
+        "expected": "fetched",
+        "wallStart": 1796306129235,
+        "wallEnd": 1796306129349,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.303Z",
+          "firstChartMs": 31,
+          "completeMs": 31,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 12,
+        "runId": "run-20261203T135522Z-8ecb098b",
+        "expected": "fetched",
+        "wallStart": 1796306129355,
+        "wallEnd": 1796306129499,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.453Z",
+          "firstChartMs": 32.5,
+          "completeMs": 32.5,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 13,
+        "runId": "run-20261203T135522Z-0f9f12e3",
+        "expected": "fetched",
+        "wallStart": 1796306129499,
+        "wallEnd": 1796306129615,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.570Z",
+          "firstChartMs": 31.299999999813735,
+          "completeMs": 31.299999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 14,
+        "runId": "run-20261203T135521Z-97fae282",
+        "expected": "fetched",
+        "wallStart": 1796306129616,
+        "wallEnd": 1796306129732,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.686Z",
+          "firstChartMs": 31.700000000186265,
+          "completeMs": 31.700000000186265,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 15,
+        "runId": "run-20261203T135521Z-836babc3",
+        "expected": "fetched",
+        "wallStart": 1796306129733,
+        "wallEnd": 1796306129850,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.803Z",
+          "firstChartMs": 31.799999999813735,
+          "completeMs": 31.799999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 16,
+        "runId": "run-20261203T135520Z-a6ed1540",
+        "expected": "fetched",
+        "wallStart": 1796306129850,
+        "wallEnd": 1796306129966,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.919Z",
+          "firstChartMs": 31.799999999813735,
+          "completeMs": 31.799999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 17,
+        "runId": "run-20261203T135520Z-69b8eaf6",
+        "expected": "fetched",
+        "wallStart": 1796306129967,
+        "wallEnd": 1796306130082,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.036Z",
+          "firstChartMs": 31.5,
+          "completeMs": 31.5,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 18,
+        "runId": "run-20261203T135520Z-314e74b8",
+        "expected": "fetched",
+        "wallStart": 1796306130084,
+        "wallEnd": 1796306130199,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.153Z",
           "firstChartMs": 31.399999999441206,
           "completeMs": 31.399999999441206,
           "status": "ok",
@@ -1046,104 +1211,29 @@
         }
       },
       {
-        "index": 8,
-        "runId": "run-20261203T134933Z-7b8d1627",
+        "index": 19,
+        "runId": "run-20261203T135519Z-bb9558ab",
         "expected": "fetched",
-        "wallStart": 1796305778280,
-        "wallEnd": 1796305778396,
+        "wallStart": 1796306130200,
+        "wallEnd": 1796306130314,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.350Z",
-          "firstChartMs": 31.5,
-          "completeMs": 31.5,
+          "startedAt": "2026-12-03T13:55:30.269Z",
+          "firstChartMs": 31.699999999254942,
+          "completeMs": 31.699999999254942,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
-        "index": 9,
-        "runId": "run-20261203T134933Z-67ae5e11",
+        "index": 20,
+        "runId": "run-20261203T135519Z-a5096196",
         "expected": "fetched",
-        "wallStart": 1796305778397,
-        "wallEnd": 1796305778510,
+        "wallStart": 1796306130316,
+        "wallEnd": 1796306130432,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.466Z",
-          "firstChartMs": 31.799999999813735,
-          "completeMs": 31.799999999813735,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 10,
-        "runId": "run-20261203T134932Z-852e03f2",
-        "expected": "fetched",
-        "wallStart": 1796305778512,
-        "wallEnd": 1796305778628,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.583Z",
-          "firstChartMs": 31.800000000745058,
-          "completeMs": 31.800000000745058,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 11,
-        "runId": "run-20261203T134932Z-2dc2cd28",
-        "expected": "fetched",
-        "wallStart": 1796305778630,
-        "wallEnd": 1796305778745,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.700Z",
-          "firstChartMs": 31.799999999813735,
-          "completeMs": 31.799999999813735,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 12,
-        "runId": "run-20261203T134931Z-966d12da",
-        "expected": "fetched",
-        "wallStart": 1796305778746,
-        "wallEnd": 1796305778865,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.817Z",
-          "firstChartMs": 32.299999999813735,
-          "completeMs": 32.299999999813735,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 13,
-        "runId": "run-20261203T134931Z-0916c727",
-        "expected": "fetched",
-        "wallStart": 1796305778866,
-        "wallEnd": 1796305778979,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:38.933Z",
-          "firstChartMs": 31.700000000186265,
-          "completeMs": 31.700000000186265,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 14,
-        "runId": "run-20261203T134931Z-084ed150",
-        "expected": "fetched",
-        "wallStart": 1796305778980,
-        "wallEnd": 1796305779095,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.050Z",
+          "startedAt": "2026-12-03T13:55:30.386Z",
           "firstChartMs": 31.59999999962747,
           "completeMs": 31.59999999962747,
           "status": "ok",
@@ -1151,104 +1241,14 @@
         }
       },
       {
-        "index": 15,
-        "runId": "run-20261203T134930Z-bb45ca6b",
-        "expected": "fetched",
-        "wallStart": 1796305779096,
-        "wallEnd": 1796305779214,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.167Z",
-          "firstChartMs": 31.600000000558794,
-          "completeMs": 31.600000000558794,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 16,
-        "runId": "run-20261203T134930Z-b47194de",
-        "expected": "fetched",
-        "wallStart": 1796305779215,
-        "wallEnd": 1796305779327,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.283Z",
-          "firstChartMs": 31.90000000037253,
-          "completeMs": 31.90000000037253,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 17,
-        "runId": "run-20261203T134929Z-fd7235e9",
-        "expected": "fetched",
-        "wallStart": 1796305779329,
-        "wallEnd": 1796305779449,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.400Z",
-          "firstChartMs": 31.700000000186265,
-          "completeMs": 31.700000000186265,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 18,
-        "runId": "run-20261203T134929Z-b5478db9",
-        "expected": "fetched",
-        "wallStart": 1796305779463,
-        "wallEnd": 1796305779577,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.533Z",
-          "firstChartMs": 32.10000000055879,
-          "completeMs": 32.10000000055879,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 19,
-        "runId": "run-20261203T134929Z-8eb460ca",
-        "expected": "fetched",
-        "wallStart": 1796305779578,
-        "wallEnd": 1796305779695,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.650Z",
-          "firstChartMs": 31.600000000558794,
-          "completeMs": 31.600000000558794,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 20,
-        "runId": "run-20261203T134928Z-cf3ae90d",
-        "expected": "fetched",
-        "wallStart": 1796305779696,
-        "wallEnd": 1796305779812,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.767Z",
-          "firstChartMs": 32,
-          "completeMs": 32,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
         "index": 21,
-        "runId": "run-20261203T134928Z-625751e6",
+        "runId": "run-20261203T135518Z-85735b6e",
         "expected": "fetched",
-        "wallStart": 1796305779814,
-        "wallEnd": 1796305779997,
+        "wallStart": 1796306130432,
+        "wallEnd": 1796306130615,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:39.951Z",
+          "startedAt": "2026-12-03T13:55:30.570Z",
           "firstChartMs": 32,
           "completeMs": 32,
           "status": "ok",
@@ -1257,13 +1257,73 @@
       },
       {
         "index": 22,
-        "runId": "run-20261203T134927Z-7508bcda",
+        "runId": "run-20261203T135518Z-45e040de",
         "expected": "fetched",
-        "wallStart": 1796305779997,
-        "wallEnd": 1796305780112,
+        "wallStart": 1796306130617,
+        "wallEnd": 1796306130730,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.066Z",
+          "startedAt": "2026-12-03T13:55:30.686Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 23,
+        "runId": "run-20261203T135518Z-15dacc21",
+        "expected": "fetched",
+        "wallStart": 1796306130731,
+        "wallEnd": 1796306130848,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.803Z",
+          "firstChartMs": 31.200000000186265,
+          "completeMs": 31.200000000186265,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 24,
+        "runId": "run-20261203T135517Z-7c3a3654",
+        "expected": "fetched",
+        "wallStart": 1796306130849,
+        "wallEnd": 1796306130965,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.920Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 25,
+        "runId": "run-20261203T135517Z-121489cb",
+        "expected": "fetched",
+        "wallStart": 1796306130966,
+        "wallEnd": 1796306131081,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.036Z",
+          "firstChartMs": 31.799999999813735,
+          "completeMs": 31.799999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 26,
+        "runId": "run-20261203T135516Z-baa58598",
+        "expected": "fetched",
+        "wallStart": 1796306131083,
+        "wallEnd": 1796306131198,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.153Z",
           "firstChartMs": 31.90000000037253,
           "completeMs": 31.90000000037253,
           "status": "ok",
@@ -1271,134 +1331,119 @@
         }
       },
       {
-        "index": 23,
-        "runId": "run-20261203T134927Z-54cb505e",
-        "expected": "fetched",
-        "wallStart": 1796305780113,
-        "wallEnd": 1796305780230,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.184Z",
-          "firstChartMs": 30.800000000745058,
-          "completeMs": 30.800000000745058,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 24,
-        "runId": "run-20261203T134927Z-0ac8760d",
-        "expected": "fetched",
-        "wallStart": 1796305780230,
-        "wallEnd": 1796305780345,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.300Z",
-          "firstChartMs": 32.10000000055879,
-          "completeMs": 32.10000000055879,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 25,
-        "runId": "run-20261203T134926Z-9f35ff00",
-        "expected": "fetched",
-        "wallStart": 1796305780346,
-        "wallEnd": 1796305780461,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.416Z",
-          "firstChartMs": 32.19999999925494,
-          "completeMs": 32.19999999925494,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
-        "index": 26,
-        "runId": "run-20261203T134926Z-32ece982",
-        "expected": "fetched",
-        "wallStart": 1796305780464,
-        "wallEnd": 1796305780579,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.533Z",
-          "firstChartMs": 31.700000000186265,
-          "completeMs": 31.700000000186265,
-          "status": "ok",
-          "detail": "fetched"
-        }
-      },
-      {
         "index": 27,
-        "runId": "run-20261203T134925Z-dc50353d",
+        "runId": "run-20261203T135516Z-a701fbd0",
         "expected": "fetched",
-        "wallStart": 1796305780580,
-        "wallEnd": 1796305780697,
+        "wallStart": 1796306131199,
+        "wallEnd": 1796306131318,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.650Z",
-          "firstChartMs": 31.40000000037253,
-          "completeMs": 31.40000000037253,
+          "startedAt": "2026-12-03T13:55:31.269Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
         "index": 28,
-        "runId": "run-20261203T134925Z-cd22d5e4",
+        "runId": "run-20261203T135516Z-96f2ffae",
         "expected": "fetched",
-        "wallStart": 1796305780698,
-        "wallEnd": 1796305780810,
+        "wallStart": 1796306131318,
+        "wallEnd": 1796306131432,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.766Z",
-          "firstChartMs": 31.40000000037253,
-          "completeMs": 31.40000000037253,
+          "startedAt": "2026-12-03T13:55:31.386Z",
+          "firstChartMs": 31.899999999441206,
+          "completeMs": 31.899999999441206,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
         "index": 29,
-        "runId": "run-20261203T134925Z-99b8adfe",
+        "runId": "run-20261203T135515Z-e1bec6ef",
         "expected": "fetched",
-        "wallStart": 1796305780812,
-        "wallEnd": 1796305780927,
+        "wallStart": 1796306131433,
+        "wallEnd": 1796306131548,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:40.883Z",
-          "firstChartMs": 31.5,
-          "completeMs": 31.5,
+          "startedAt": "2026-12-03T13:55:31.503Z",
+          "firstChartMs": 31.899999999441206,
+          "completeMs": 31.899999999441206,
           "status": "ok",
           "detail": "fetched"
         }
       },
       {
         "index": 0,
-        "runId": "run-20261203T134936Z-dcd17d46",
+        "runId": "run-20261203T135527Z-80db7cf5",
         "expected": "cached",
-        "wallStart": 1796305780929,
-        "wallEnd": 1796305781068,
+        "wallStart": 1796306131550,
+        "wallEnd": 1796306131688,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.033Z",
-          "firstChartMs": 17.300000000745058,
-          "completeMs": 17.300000000745058,
+          "startedAt": "2026-12-03T13:55:31.653Z",
+          "firstChartMs": 17,
+          "completeMs": 17,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 1,
-        "runId": "run-20261203T134936Z-9237d60a",
+        "runId": "run-20261203T135527Z-2e9dc8e9",
         "expected": "cached",
-        "wallStart": 1796305781068,
-        "wallEnd": 1796305781183,
+        "wallStart": 1796306131688,
+        "wallEnd": 1796306131803,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.150Z",
+          "startedAt": "2026-12-03T13:55:31.770Z",
+          "firstChartMs": 15.399999999441206,
+          "completeMs": 15.399999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 2,
+        "runId": "run-20261203T135526Z-7518bde1",
+        "expected": "cached",
+        "wallStart": 1796306131803,
+        "wallEnd": 1796306131920,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.886Z",
+          "firstChartMs": 15,
+          "completeMs": 15,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 3,
+        "runId": "run-20261203T135526Z-215e8611",
+        "expected": "cached",
+        "wallStart": 1796306131920,
+        "wallEnd": 1796306132037,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.003Z",
+          "firstChartMs": 16.300000000745058,
+          "completeMs": 16.300000000745058,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 4,
+        "runId": "run-20261203T135525Z-97dafdec",
+        "expected": "cached",
+        "wallStart": 1796306132037,
+        "wallEnd": 1796306132154,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.120Z",
           "firstChartMs": 15.5,
           "completeMs": 15.5,
           "status": "ok",
@@ -1406,209 +1451,164 @@
         }
       },
       {
-        "index": 2,
-        "runId": "run-20261203T134935Z-f2ec6b29",
-        "expected": "cached",
-        "wallStart": 1796305781184,
-        "wallEnd": 1796305781299,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.267Z",
-          "firstChartMs": 15.199999999254942,
-          "completeMs": 15.199999999254942,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 3,
-        "runId": "run-20261203T134935Z-4a7723c0",
-        "expected": "cached",
-        "wallStart": 1796305781299,
-        "wallEnd": 1796305781417,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.383Z",
-          "firstChartMs": 14.799999999813735,
-          "completeMs": 14.799999999813735,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 4,
-        "runId": "run-20261203T134935Z-3955321e",
-        "expected": "cached",
-        "wallStart": 1796305781417,
-        "wallEnd": 1796305781532,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.500Z",
-          "firstChartMs": 14.800000000745058,
-          "completeMs": 14.800000000745058,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
         "index": 5,
-        "runId": "run-20261203T134934Z-d3f84697",
+        "runId": "run-20261203T135525Z-4e39d77e",
         "expected": "cached",
-        "wallStart": 1796305781533,
-        "wallEnd": 1796305781651,
+        "wallStart": 1796306132154,
+        "wallEnd": 1796306132272,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.617Z",
-          "firstChartMs": 14.599999999627471,
-          "completeMs": 14.599999999627471,
+          "startedAt": "2026-12-03T13:55:32.236Z",
+          "firstChartMs": 16.399999999441206,
+          "completeMs": 16.399999999441206,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 6,
-        "runId": "run-20261203T134934Z-2f279aa8",
+        "runId": "run-20261203T135524Z-d737eddd",
         "expected": "cached",
-        "wallStart": 1796305781652,
-        "wallEnd": 1796305781771,
+        "wallStart": 1796306132273,
+        "wallEnd": 1796306132387,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.733Z",
-          "firstChartMs": 16,
-          "completeMs": 16,
+          "startedAt": "2026-12-03T13:55:32.353Z",
+          "firstChartMs": 15.399999999441206,
+          "completeMs": 15.399999999441206,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 7,
-        "runId": "run-20261203T134933Z-d3081959",
+        "runId": "run-20261203T135524Z-af9df2ec",
         "expected": "cached",
-        "wallStart": 1796305781771,
-        "wallEnd": 1796305781883,
+        "wallStart": 1796306132387,
+        "wallEnd": 1796306132533,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.849Z",
-          "firstChartMs": 15,
-          "completeMs": 15,
+          "startedAt": "2026-12-03T13:55:32.469Z",
+          "firstChartMs": 15.399999999441206,
+          "completeMs": 15.399999999441206,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 8,
-        "runId": "run-20261203T134933Z-7b8d1627",
+        "runId": "run-20261203T135524Z-45ad4380",
         "expected": "cached",
-        "wallStart": 1796305781883,
-        "wallEnd": 1796305782002,
+        "wallStart": 1796306132534,
+        "wallEnd": 1796306132636,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:41.967Z",
-          "firstChartMs": 16.600000000558794,
-          "completeMs": 16.600000000558794,
+          "startedAt": "2026-12-03T13:55:32.603Z",
+          "firstChartMs": 17.40000000037253,
+          "completeMs": 17.40000000037253,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 9,
-        "runId": "run-20261203T134933Z-67ae5e11",
+        "runId": "run-20261203T135523Z-54264343",
         "expected": "cached",
-        "wallStart": 1796305782002,
-        "wallEnd": 1796305782117,
+        "wallStart": 1796306132636,
+        "wallEnd": 1796306132754,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.083Z",
-          "firstChartMs": 14.600000000558794,
-          "completeMs": 14.600000000558794,
+          "startedAt": "2026-12-03T13:55:32.720Z",
+          "firstChartMs": 15.600000000558794,
+          "completeMs": 15.600000000558794,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 10,
-        "runId": "run-20261203T134932Z-852e03f2",
+        "runId": "run-20261203T135523Z-0c1adbfc",
         "expected": "cached",
-        "wallStart": 1796305782117,
-        "wallEnd": 1796305782234,
+        "wallStart": 1796306132754,
+        "wallEnd": 1796306132870,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.200Z",
-          "firstChartMs": 15.900000000372529,
-          "completeMs": 15.900000000372529,
+          "startedAt": "2026-12-03T13:55:32.836Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 11,
-        "runId": "run-20261203T134932Z-2dc2cd28",
+        "runId": "run-20261203T135522Z-b6eaf631",
         "expected": "cached",
-        "wallStart": 1796305782234,
-        "wallEnd": 1796305782350,
+        "wallStart": 1796306132870,
+        "wallEnd": 1796306132988,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.317Z",
-          "firstChartMs": 15.299999999813735,
-          "completeMs": 15.299999999813735,
+          "startedAt": "2026-12-03T13:55:32.953Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 12,
-        "runId": "run-20261203T134931Z-966d12da",
+        "runId": "run-20261203T135522Z-8ecb098b",
         "expected": "cached",
-        "wallStart": 1796305782350,
-        "wallEnd": 1796305782467,
+        "wallStart": 1796306132988,
+        "wallEnd": 1796306133104,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.433Z",
-          "firstChartMs": 15.699999999254942,
-          "completeMs": 15.699999999254942,
+          "startedAt": "2026-12-03T13:55:33.070Z",
+          "firstChartMs": 15.899999999441206,
+          "completeMs": 15.899999999441206,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 13,
-        "runId": "run-20261203T134931Z-0916c727",
+        "runId": "run-20261203T135522Z-0f9f12e3",
         "expected": "cached",
-        "wallStart": 1796305782468,
-        "wallEnd": 1796305782601,
+        "wallStart": 1796306133105,
+        "wallEnd": 1796306133220,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.566Z",
-          "firstChartMs": 16.40000000037253,
-          "completeMs": 16.40000000037253,
+          "startedAt": "2026-12-03T13:55:33.186Z",
+          "firstChartMs": 15.599999999627471,
+          "completeMs": 15.599999999627471,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 14,
-        "runId": "run-20261203T134931Z-084ed150",
+        "runId": "run-20261203T135521Z-97fae282",
         "expected": "cached",
-        "wallStart": 1796305782601,
-        "wallEnd": 1796305782717,
+        "wallStart": 1796306133220,
+        "wallEnd": 1796306133339,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.683Z",
-          "firstChartMs": 15.200000000186265,
-          "completeMs": 15.200000000186265,
+          "startedAt": "2026-12-03T13:55:33.303Z",
+          "firstChartMs": 17,
+          "completeMs": 17,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 15,
-        "runId": "run-20261203T134930Z-bb45ca6b",
+        "runId": "run-20261203T135521Z-836babc3",
         "expected": "cached",
-        "wallStart": 1796305782717,
-        "wallEnd": 1796305782831,
+        "wallStart": 1796306133339,
+        "wallEnd": 1796306133452,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.800Z",
+          "startedAt": "2026-12-03T13:55:33.420Z",
           "firstChartMs": 15.200000000186265,
           "completeMs": 15.200000000186265,
           "status": "ok",
@@ -1617,58 +1617,28 @@
       },
       {
         "index": 16,
-        "runId": "run-20261203T134930Z-b47194de",
+        "runId": "run-20261203T135520Z-a6ed1540",
         "expected": "cached",
-        "wallStart": 1796305782831,
-        "wallEnd": 1796305782982,
+        "wallStart": 1796306133452,
+        "wallEnd": 1796306133569,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:42.916Z",
-          "firstChartMs": 16,
-          "completeMs": 16,
+          "startedAt": "2026-12-03T13:55:33.536Z",
+          "firstChartMs": 15.899999999441206,
+          "completeMs": 15.899999999441206,
           "status": "ok",
           "detail": "cached"
         }
       },
       {
         "index": 17,
-        "runId": "run-20261203T134929Z-fd7235e9",
+        "runId": "run-20261203T135520Z-69b8eaf6",
         "expected": "cached",
-        "wallStart": 1796305782982,
-        "wallEnd": 1796305783082,
+        "wallStart": 1796306133570,
+        "wallEnd": 1796306133686,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.050Z",
-          "firstChartMs": 16.5,
-          "completeMs": 16.5,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 18,
-        "runId": "run-20261203T134929Z-b5478db9",
-        "expected": "cached",
-        "wallStart": 1796305783082,
-        "wallEnd": 1796305783199,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.167Z",
-          "firstChartMs": 15.199999999254942,
-          "completeMs": 15.199999999254942,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 19,
-        "runId": "run-20261203T134929Z-8eb460ca",
-        "expected": "cached",
-        "wallStart": 1796305783199,
-        "wallEnd": 1796305783317,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.283Z",
+          "startedAt": "2026-12-03T13:55:33.653Z",
           "firstChartMs": 15.900000000372529,
           "completeMs": 15.900000000372529,
           "status": "ok",
@@ -1676,134 +1646,14 @@
         }
       },
       {
-        "index": 20,
-        "runId": "run-20261203T134928Z-cf3ae90d",
+        "index": 18,
+        "runId": "run-20261203T135520Z-314e74b8",
         "expected": "cached",
-        "wallStart": 1796305783317,
-        "wallEnd": 1796305783432,
+        "wallStart": 1796306133687,
+        "wallEnd": 1796306133802,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.399Z",
-          "firstChartMs": 15.700000000186265,
-          "completeMs": 15.700000000186265,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 21,
-        "runId": "run-20261203T134928Z-625751e6",
-        "expected": "cached",
-        "wallStart": 1796305783433,
-        "wallEnd": 1796305783656,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.583Z",
-          "firstChartMs": 17.59999999962747,
-          "completeMs": 17.59999999962747,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 22,
-        "runId": "run-20261203T134927Z-7508bcda",
-        "expected": "cached",
-        "wallStart": 1796305783658,
-        "wallEnd": 1796305783794,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.759Z",
-          "firstChartMs": 17.700000000186265,
-          "completeMs": 17.700000000186265,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 23,
-        "runId": "run-20261203T134927Z-54cb505e",
-        "expected": "cached",
-        "wallStart": 1796305783794,
-        "wallEnd": 1796305783901,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.867Z",
-          "firstChartMs": 16.700000000186265,
-          "completeMs": 16.700000000186265,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 24,
-        "runId": "run-20261203T134927Z-0ac8760d",
-        "expected": "cached",
-        "wallStart": 1796305783902,
-        "wallEnd": 1796305784017,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:43.983Z",
-          "firstChartMs": 15.400000000372529,
-          "completeMs": 15.400000000372529,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 25,
-        "runId": "run-20261203T134926Z-9f35ff00",
-        "expected": "cached",
-        "wallStart": 1796305784017,
-        "wallEnd": 1796305784134,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:44.099Z",
-          "firstChartMs": 15.700000000186265,
-          "completeMs": 15.700000000186265,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 26,
-        "runId": "run-20261203T134926Z-32ece982",
-        "expected": "cached",
-        "wallStart": 1796305784134,
-        "wallEnd": 1796305784249,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:44.216Z",
-          "firstChartMs": 14.900000000372529,
-          "completeMs": 14.900000000372529,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 27,
-        "runId": "run-20261203T134925Z-dc50353d",
-        "expected": "cached",
-        "wallStart": 1796305784249,
-        "wallEnd": 1796305784364,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:44.333Z",
-          "firstChartMs": 15,
-          "completeMs": 15,
-          "status": "ok",
-          "detail": "cached"
-        }
-      },
-      {
-        "index": 28,
-        "runId": "run-20261203T134925Z-cd22d5e4",
-        "expected": "cached",
-        "wallStart": 1796305784365,
-        "wallEnd": 1796305784482,
-        "record": {
-          "kind": "open",
-          "startedAt": "2026-12-03T13:49:44.449Z",
+          "startedAt": "2026-12-03T13:55:33.769Z",
           "firstChartMs": 15.299999999813735,
           "completeMs": 15.299999999813735,
           "status": "ok",
@@ -1811,16 +1661,166 @@
         }
       },
       {
-        "index": 29,
-        "runId": "run-20261203T134925Z-99b8adfe",
+        "index": 19,
+        "runId": "run-20261203T135519Z-bb9558ab",
         "expected": "cached",
-        "wallStart": 1796305784482,
-        "wallEnd": 1796305784600,
+        "wallStart": 1796306133802,
+        "wallEnd": 1796306133920,
         "record": {
           "kind": "open",
-          "startedAt": "2026-12-03T13:49:44.566Z",
-          "firstChartMs": 15.600000000558794,
-          "completeMs": 15.600000000558794,
+          "startedAt": "2026-12-03T13:55:33.887Z",
+          "firstChartMs": 16.09999999962747,
+          "completeMs": 16.09999999962747,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 20,
+        "runId": "run-20261203T135519Z-a5096196",
+        "expected": "cached",
+        "wallStart": 1796306133920,
+        "wallEnd": 1796306134038,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.003Z",
+          "firstChartMs": 16.100000000558794,
+          "completeMs": 16.100000000558794,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 21,
+        "runId": "run-20261203T135518Z-85735b6e",
+        "expected": "cached",
+        "wallStart": 1796306134038,
+        "wallEnd": 1796306134221,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.186Z",
+          "firstChartMs": 17.299999999813735,
+          "completeMs": 17.299999999813735,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 22,
+        "runId": "run-20261203T135518Z-45e040de",
+        "expected": "cached",
+        "wallStart": 1796306134221,
+        "wallEnd": 1796306134336,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.303Z",
+          "firstChartMs": 15.700000000186265,
+          "completeMs": 15.700000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 23,
+        "runId": "run-20261203T135518Z-15dacc21",
+        "expected": "cached",
+        "wallStart": 1796306134336,
+        "wallEnd": 1796306134454,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.420Z",
+          "firstChartMs": 15.700000000186265,
+          "completeMs": 15.700000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 24,
+        "runId": "run-20261203T135517Z-7c3a3654",
+        "expected": "cached",
+        "wallStart": 1796306134454,
+        "wallEnd": 1796306134571,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.536Z",
+          "firstChartMs": 16,
+          "completeMs": 16,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 25,
+        "runId": "run-20261203T135517Z-121489cb",
+        "expected": "cached",
+        "wallStart": 1796306134571,
+        "wallEnd": 1796306134686,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.653Z",
+          "firstChartMs": 14.800000000745058,
+          "completeMs": 14.800000000745058,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 26,
+        "runId": "run-20261203T135516Z-baa58598",
+        "expected": "cached",
+        "wallStart": 1796306134687,
+        "wallEnd": 1796306134800,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.770Z",
+          "firstChartMs": 15.099999999627471,
+          "completeMs": 15.099999999627471,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 27,
+        "runId": "run-20261203T135516Z-a701fbd0",
+        "expected": "cached",
+        "wallStart": 1796306134801,
+        "wallEnd": 1796306134919,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.886Z",
+          "firstChartMs": 15.199999999254942,
+          "completeMs": 15.199999999254942,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 28,
+        "runId": "run-20261203T135516Z-96f2ffae",
+        "expected": "cached",
+        "wallStart": 1796306134919,
+        "wallEnd": 1796306135037,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:35.003Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 29,
+        "runId": "run-20261203T135515Z-e1bec6ef",
+        "expected": "cached",
+        "wallStart": 1796306135037,
+        "wallEnd": 1796306135153,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:35.119Z",
+          "firstChartMs": 14.799999999813735,
+          "completeMs": 14.799999999813735,
           "status": "ok",
           "detail": "cached"
         }
@@ -1830,235 +1830,11 @@
       {
         "index": 0,
         "target": "Temps",
-        "wallStart": 1796305784601,
-        "wallEnd": 1796305784662,
+        "wallStart": 1796306135153,
+        "wallEnd": 1796306135214,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:44.634Z",
-          "firstChartMs": 14.100000000558794,
-          "completeMs": 14.100000000558794,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 1,
-        "target": "Angle",
-        "wallStart": 1796305784662,
-        "wallEnd": 1796305784730,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:44.699Z",
-          "firstChartMs": 16,
-          "completeMs": 16,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 2,
-        "target": "Temps",
-        "wallStart": 1796305784730,
-        "wallEnd": 1796305784796,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:44.766Z",
-          "firstChartMs": 14.700000000186265,
-          "completeMs": 14.700000000186265,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 3,
-        "target": "Angle",
-        "wallStart": 1796305784797,
-        "wallEnd": 1796305784862,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:44.833Z",
-          "firstChartMs": 13.5,
-          "completeMs": 13.5,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 4,
-        "target": "Temps",
-        "wallStart": 1796305784862,
-        "wallEnd": 1796305784909,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:44.883Z",
-          "firstChartMs": 14.700000000186265,
-          "completeMs": 14.700000000186265,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 5,
-        "target": "Angle",
-        "wallStart": 1796305784910,
-        "wallEnd": 1796305784963,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:44.933Z",
-          "firstChartMs": 16,
-          "completeMs": 16,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 6,
-        "target": "Temps",
-        "wallStart": 1796305784964,
-        "wallEnd": 1796305785030,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.000Z",
-          "firstChartMs": 14.399999999441206,
-          "completeMs": 14.399999999441206,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 7,
-        "target": "Angle",
-        "wallStart": 1796305785030,
-        "wallEnd": 1796305785104,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.068Z",
-          "firstChartMs": 15.399999999441206,
-          "completeMs": 15.399999999441206,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 8,
-        "target": "Temps",
-        "wallStart": 1796305785104,
-        "wallEnd": 1796305785162,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.133Z",
-          "firstChartMs": 14.400000000372529,
-          "completeMs": 14.400000000372529,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 9,
-        "target": "Angle",
-        "wallStart": 1796305785163,
-        "wallEnd": 1796305785216,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.183Z",
-          "firstChartMs": 16.90000000037253,
-          "completeMs": 16.90000000037253,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 10,
-        "target": "Temps",
-        "wallStart": 1796305785216,
-        "wallEnd": 1796305785281,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.249Z",
-          "firstChartMs": 14.199999999254942,
-          "completeMs": 14.199999999254942,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 11,
-        "target": "Angle",
-        "wallStart": 1796305785282,
-        "wallEnd": 1796305785349,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.317Z",
-          "firstChartMs": 14.200000000186265,
-          "completeMs": 14.200000000186265,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 12,
-        "target": "Temps",
-        "wallStart": 1796305785349,
-        "wallEnd": 1796305785411,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.384Z",
-          "firstChartMs": 14.099999999627471,
-          "completeMs": 14.099999999627471,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 13,
-        "target": "Angle",
-        "wallStart": 1796305785412,
-        "wallEnd": 1796305785513,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.434Z",
-          "firstChartMs": 25.09999999962747,
-          "completeMs": 25.09999999962747,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 14,
-        "target": "Temps",
-        "wallStart": 1796305785513,
-        "wallEnd": 1796305785583,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.550Z",
-          "firstChartMs": 16.299999999813735,
-          "completeMs": 16.299999999813735,
-          "status": "ok",
-          "detail": "time"
-        }
-      },
-      {
-        "index": 15,
-        "target": "Angle",
-        "wallStart": 1796305785583,
-        "wallEnd": 1796305785649,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.616Z",
-          "firstChartMs": 15.200000000186265,
-          "completeMs": 15.200000000186265,
-          "status": "ok",
-          "detail": "angle"
-        }
-      },
-      {
-        "index": 16,
-        "target": "Temps",
-        "wallStart": 1796305785649,
-        "wallEnd": 1796305785715,
-        "record": {
-          "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.683Z",
+          "startedAt": "2026-12-03T13:55:35.186Z",
           "firstChartMs": 14.5,
           "completeMs": 14.5,
           "status": "ok",
@@ -2066,15 +1842,239 @@
         }
       },
       {
-        "index": 17,
+        "index": 1,
         "target": "Angle",
-        "wallStart": 1796305785716,
-        "wallEnd": 1796305785783,
+        "wallStart": 1796306135215,
+        "wallEnd": 1796306135265,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.750Z",
-          "firstChartMs": 14.199999999254942,
-          "completeMs": 14.199999999254942,
+          "startedAt": "2026-12-03T13:55:35.236Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 2,
+        "target": "Temps",
+        "wallStart": 1796306135265,
+        "wallEnd": 1796306135320,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.286Z",
+          "firstChartMs": 14.600000000558794,
+          "completeMs": 14.600000000558794,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 3,
+        "target": "Angle",
+        "wallStart": 1796306135340,
+        "wallEnd": 1796306135402,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.370Z",
+          "firstChartMs": 15.5,
+          "completeMs": 15.5,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 4,
+        "target": "Temps",
+        "wallStart": 1796306135402,
+        "wallEnd": 1796306135466,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.436Z",
+          "firstChartMs": 16.300000000745058,
+          "completeMs": 16.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 5,
+        "target": "Angle",
+        "wallStart": 1796306135466,
+        "wallEnd": 1796306135537,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.503Z",
+          "firstChartMs": 14.800000000745058,
+          "completeMs": 14.800000000745058,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 6,
+        "target": "Temps",
+        "wallStart": 1796306135537,
+        "wallEnd": 1796306135596,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.570Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 7,
+        "target": "Angle",
+        "wallStart": 1796306135598,
+        "wallEnd": 1796306135648,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.619Z",
+          "firstChartMs": 14.899999999441206,
+          "completeMs": 14.899999999441206,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 8,
+        "target": "Temps",
+        "wallStart": 1796306135648,
+        "wallEnd": 1796306135701,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.670Z",
+          "firstChartMs": 17.40000000037253,
+          "completeMs": 17.40000000037253,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 9,
+        "target": "Angle",
+        "wallStart": 1796306135701,
+        "wallEnd": 1796306135766,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.736Z",
+          "firstChartMs": 14.299999999813735,
+          "completeMs": 14.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 10,
+        "target": "Temps",
+        "wallStart": 1796306135767,
+        "wallEnd": 1796306135833,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.803Z",
+          "firstChartMs": 14.300000000745058,
+          "completeMs": 14.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 11,
+        "target": "Angle",
+        "wallStart": 1796306135833,
+        "wallEnd": 1796306135898,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.870Z",
+          "firstChartMs": 14.299999999813735,
+          "completeMs": 14.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 12,
+        "target": "Temps",
+        "wallStart": 1796306135898,
+        "wallEnd": 1796306135947,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.920Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 13,
+        "target": "Angle",
+        "wallStart": 1796306135947,
+        "wallEnd": 1796306136000,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.970Z",
+          "firstChartMs": 15.299999999813735,
+          "completeMs": 15.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 14,
+        "target": "Temps",
+        "wallStart": 1796306136000,
+        "wallEnd": 1796306136065,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.036Z",
+          "firstChartMs": 14.600000000558794,
+          "completeMs": 14.600000000558794,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 15,
+        "target": "Angle",
+        "wallStart": 1796306136066,
+        "wallEnd": 1796306136115,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.086Z",
+          "firstChartMs": 14.400000000372529,
+          "completeMs": 14.400000000372529,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 16,
+        "target": "Temps",
+        "wallStart": 1796306136116,
+        "wallEnd": 1796306136181,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.153Z",
+          "firstChartMs": 14.300000000745058,
+          "completeMs": 14.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 17,
+        "target": "Angle",
+        "wallStart": 1796306136181,
+        "wallEnd": 1796306136237,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.204Z",
+          "firstChartMs": 16.59999999962747,
+          "completeMs": 16.59999999962747,
           "status": "ok",
           "detail": "angle"
         }
@@ -2082,13 +2082,13 @@
       {
         "index": 18,
         "target": "Temps",
-        "wallStart": 1796305785783,
-        "wallEnd": 1796305785845,
+        "wallStart": 1796306136237,
+        "wallEnd": 1796306136305,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.817Z",
-          "firstChartMs": 14.299999999813735,
-          "completeMs": 14.299999999813735,
+          "startedAt": "2026-12-03T13:55:36.271Z",
+          "firstChartMs": 14,
+          "completeMs": 14,
           "status": "ok",
           "detail": "time"
         }
@@ -2096,13 +2096,13 @@
       {
         "index": 19,
         "target": "Angle",
-        "wallStart": 1796305785845,
-        "wallEnd": 1796305785898,
+        "wallStart": 1796306136305,
+        "wallEnd": 1796306136372,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.867Z",
-          "firstChartMs": 16,
-          "completeMs": 16,
+          "startedAt": "2026-12-03T13:55:36.337Z",
+          "firstChartMs": 14.399999999441206,
+          "completeMs": 14.399999999441206,
           "status": "ok",
           "detail": "angle"
         }
@@ -2110,13 +2110,13 @@
       {
         "index": 20,
         "target": "Temps",
-        "wallStart": 1796305785899,
-        "wallEnd": 1796305785964,
+        "wallStart": 1796306136372,
+        "wallEnd": 1796306136434,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:45.933Z",
-          "firstChartMs": 14.400000000372529,
-          "completeMs": 14.400000000372529,
+          "startedAt": "2026-12-03T13:55:36.404Z",
+          "firstChartMs": 14.300000000745058,
+          "completeMs": 14.300000000745058,
           "status": "ok",
           "detail": "time"
         }
@@ -2124,13 +2124,13 @@
       {
         "index": 21,
         "target": "Angle",
-        "wallStart": 1796305785964,
-        "wallEnd": 1796305786031,
+        "wallStart": 1796306136436,
+        "wallEnd": 1796306136503,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.000Z",
-          "firstChartMs": 14.100000000558794,
-          "completeMs": 14.100000000558794,
+          "startedAt": "2026-12-03T13:55:36.471Z",
+          "firstChartMs": 14.599999999627471,
+          "completeMs": 14.599999999627471,
           "status": "ok",
           "detail": "angle"
         }
@@ -2138,13 +2138,13 @@
       {
         "index": 22,
         "target": "Temps",
-        "wallStart": 1796305786032,
-        "wallEnd": 1796305786093,
+        "wallStart": 1796306136504,
+        "wallEnd": 1796306136570,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.066Z",
-          "firstChartMs": 14.100000000558794,
-          "completeMs": 14.100000000558794,
+          "startedAt": "2026-12-03T13:55:36.537Z",
+          "firstChartMs": 16.700000000186265,
+          "completeMs": 16.700000000186265,
           "status": "ok",
           "detail": "time"
         }
@@ -2152,13 +2152,13 @@
       {
         "index": 23,
         "target": "Angle",
-        "wallStart": 1796305786094,
-        "wallEnd": 1796305786149,
+        "wallStart": 1796306136571,
+        "wallEnd": 1796306136638,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.117Z",
-          "firstChartMs": 17.09999999962747,
-          "completeMs": 17.09999999962747,
+          "startedAt": "2026-12-03T13:55:36.604Z",
+          "firstChartMs": 14.299999999813735,
+          "completeMs": 14.299999999813735,
           "status": "ok",
           "detail": "angle"
         }
@@ -2166,11 +2166,11 @@
       {
         "index": 24,
         "target": "Temps",
-        "wallStart": 1796305786149,
-        "wallEnd": 1796305786214,
+        "wallStart": 1796306136638,
+        "wallEnd": 1796306136703,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.183Z",
+          "startedAt": "2026-12-03T13:55:36.671Z",
           "firstChartMs": 13.700000000186265,
           "completeMs": 13.700000000186265,
           "status": "ok",
@@ -2180,13 +2180,13 @@
       {
         "index": 25,
         "target": "Angle",
-        "wallStart": 1796305786215,
-        "wallEnd": 1796305786281,
+        "wallStart": 1796306136703,
+        "wallEnd": 1796306136766,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.250Z",
-          "firstChartMs": 14.399999999441206,
-          "completeMs": 14.399999999441206,
+          "startedAt": "2026-12-03T13:55:36.737Z",
+          "firstChartMs": 13.5,
+          "completeMs": 13.5,
           "status": "ok",
           "detail": "angle"
         }
@@ -2194,13 +2194,13 @@
       {
         "index": 26,
         "target": "Temps",
-        "wallStart": 1796305786281,
-        "wallEnd": 1796305786344,
+        "wallStart": 1796306136767,
+        "wallEnd": 1796306136834,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.317Z",
-          "firstChartMs": 14.399999999441206,
-          "completeMs": 14.399999999441206,
+          "startedAt": "2026-12-03T13:55:36.804Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
           "status": "ok",
           "detail": "time"
         }
@@ -2208,13 +2208,13 @@
       {
         "index": 27,
         "target": "Angle",
-        "wallStart": 1796305786345,
-        "wallEnd": 1796305786398,
+        "wallStart": 1796306136834,
+        "wallEnd": 1796306136902,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.367Z",
-          "firstChartMs": 15.700000000186265,
-          "completeMs": 15.700000000186265,
+          "startedAt": "2026-12-03T13:55:36.870Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
           "status": "ok",
           "detail": "angle"
         }
@@ -2222,13 +2222,13 @@
       {
         "index": 28,
         "target": "Temps",
-        "wallStart": 1796305786399,
-        "wallEnd": 1796305786463,
+        "wallStart": 1796306136911,
+        "wallEnd": 1796306136982,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.432Z",
-          "firstChartMs": 15.300000000745058,
-          "completeMs": 15.300000000745058,
+          "startedAt": "2026-12-03T13:55:36.940Z",
+          "firstChartMs": 14.599999999627471,
+          "completeMs": 14.599999999627471,
           "status": "ok",
           "detail": "time"
         }
@@ -2236,13 +2236,13 @@
       {
         "index": 29,
         "target": "Angle",
-        "wallStart": 1796305786464,
-        "wallEnd": 1796305786530,
+        "wallStart": 1796306136982,
+        "wallEnd": 1796306137036,
         "record": {
           "kind": "axis",
-          "startedAt": "2026-12-03T13:49:46.500Z",
-          "firstChartMs": 14,
-          "completeMs": 14,
+          "startedAt": "2026-12-03T13:55:37.005Z",
+          "firstChartMs": 14.600000000558794,
+          "completeMs": 14.600000000558794,
           "status": "ok",
           "detail": "angle"
         }

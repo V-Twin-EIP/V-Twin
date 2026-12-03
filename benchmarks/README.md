@@ -8,12 +8,12 @@ Updated **December 3, 2026**. Every measured value is on the kinematic demo work
 
 | Metric | User expectation | Measured, with variability | Perimeter and conditions | Adopted budget | Still unavailable |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Primary: `run_ready_s`, one case | ≤ 60 s per calculation, through usable initial graphs. | **359 ms** median, p95 363 ms, max 463 ms, sd 19 ms (30/30 correct, [Dec 3](reports/browser-baseline-2026-12-03.md)). API part alone: 306 ms median, p95 447 ms ([Nov 12](reports/runner-api-baseline-2026-11-12.md)). | Browser: click → reference line drawn, Chrome 158 headless, `bc4d1ef`. API: POST → series decoded, Python client, `e5c8ad3`. | Unset. | Visible-window campaign; Pacien and Divin profiles; SCN-001 case. |
-| Two-case comparison (supporting) | Measured separately; not part of the 60 s target. | 734 ms median, p95 741 ms, max 838 ms. | Both cases run in sequence; each pays a worker start-up. | Unset. | Same as above. |
+| Primary: `run_ready_s`, one case | ≤ 60 s per calculation, through usable initial graphs. | **362 ms** median, p95 468 ms, max 495 ms, sd 36 ms (30/30 correct, [Dec 3](reports/browser-baseline-2026-12-03.md)). API part alone: 306 ms median, p95 447 ms ([Nov 12](reports/runner-api-baseline-2026-11-12.md)). | Browser: click → reference line drawn, Chrome 158 headless, `c90560d`. API: POST → series decoded, Python client, `e5c8ad3`. | Unset. | Visible-window campaign; Pacien and Divin profiles; SCN-001 case. |
+| Two-case comparison (supporting) | Measured separately; not part of the 60 s target. | 741 ms median, p95 877 ms, max 958 ms. | Both cases run in sequence; each pays a worker start-up. | Unset. | Same as above. |
 | Primary: `simulation_rate` | Batch workflow; no real-time requirement. | 312 s_sim/s_wall aggregate (Nov 12). | Closed-form kinematics: not indicative of an ODE or contact model. | Minimum unset. | Any rate from the film-thickness model (#11). |
-| Primary: `peak_sampled_app_rss_bytes` | Usable on the 16 GB Pacien and Divin profiles, including dashboard-only operation. | Application group 189 MiB, browser group 1,099 MiB, same-tick sum 1,228 MiB (Dec 3). Without browser: 170 MiB nominal, 347 MiB at 1 M samples (Nov 12). | 50 ms sampling, shared pages counted once per process; headless Chrome profile dedicated to the bench. | Cap and headroom unset. | Visible-window browser memory; integrated-graphics profile; paging indicators. |
-| Supporting: `stored_result_ready_s` | < 1 s, including retrieval and rendering. | 32 ms median fetched (p95 32, max 59, sd 5); 16 ms from the client cache. | Empty client cache after a page reload; 721 samples per run. | Unset. | Large outputs: API retrieval alone takes 1.45 s at 1 M samples (Nov 12). |
-| Supporting: `curve_change_ready_s` | < 1 s. | 14 ms median, p95 17 ms, max 25 ms, sd 2 ms. | Angle ↔ time axis change, cached data. | Unset. | Curve change at SCN-001 output volumes. |
+| Primary: `peak_sampled_app_rss_bytes` | Usable on the 16 GB Pacien and Divin profiles, including dashboard-only operation. | Application group 189 MiB, browser group 1,109 MiB, same-tick sum 1,189 MiB (Dec 3). Without browser: 170 MiB nominal, 347 MiB at 1 M samples (Nov 12). | 50 ms sampling, shared pages counted once per process; headless Chrome profile dedicated to the bench. | Cap and headroom unset. | Visible-window browser memory; integrated-graphics profile; paging indicators. |
+| Supporting: `stored_result_ready_s` | < 1 s, including retrieval and rendering. | 32 ms median fetched (p95 32, max 63, sd 6); 16 ms from the client cache. | Empty client cache after a page reload; 721 samples per run. | Unset. | Large outputs: API retrieval alone takes 1.45 s at 1 M samples (Nov 12). |
+| Supporting: `curve_change_ready_s` | < 1 s. | 14 ms median, p95 17 ms, max 17 ms, sd 1 ms. | Angle ↔ time axis change, cached data. | Unset. | Curve change at SCN-001 output volumes. |
 | Future twin: telemetry p95 | To define for the acquisition/consumer workflow. | Not measured by #46. The MQTT POC (#35) reports its own synthetic latencies. | — | Unset. | Signals, clock, payload and workload from #2/#35/#42. |
 
 We set targets of **one minute per calculation** and **less than one second for result exploration**. They remain user expectations. The measured values show the demo path far below them; they do not qualify the reference machines or the physical case, so no budget is adopted.
@@ -102,7 +102,7 @@ These are proposals from one machine and a demo workload, not adopted budgets.
 
 ## December 3 browser campaign (#46)
 
-[Report](reports/browser-baseline-2026-12-03.md) and [raw records](reports/browser-baseline-2026-12-03.json), recorded on `raphael-m4-16gb` at commit `bc4d1ef` with no tracked change (the orchestrator `scripts/benchmark_browser.py` was committed unchanged right after the run), Google Chrome 158 headless, viewport 1440 × 900. Workload: [kinematic-demo-v1](workloads/kinematic-demo-v1.json). Reproduce with:
+[Report](reports/browser-baseline-2026-12-03.md) and [raw records](reports/browser-baseline-2026-12-03.json), recorded on `raphael-m4-16gb` at commit `c90560d` with no tracked change, Google Chrome 158 headless, viewport 1440 × 900. Workload: [kinematic-demo-v1](workloads/kinematic-demo-v1.json). Reproduce with:
 
 ```sh
 npm --prefix web ci
@@ -112,31 +112,31 @@ uv run --locked --extra api python scripts/benchmark_browser.py --label raphael-
 
 Add `--headed` to drive a visible Chrome window, as the protocol prefers for a reference campaign.
 
-**Path measured: the real dashboard.** Playwright clicks the actual buttons and pickers; each duration starts in the page at the user action and stops when the required lines are drawn in the DOM ([stop points](../docs/dashboard.md#browser-stop-points)). Repetitions: 3 warm-ups, then 30 launches of the two cases; after a reload, 30 opens of stored results that must be fetched, the same 30 again from the client cache, and 30 axis changes. Every attempt was correct, with no failure or timeout.
+**Path measured: the real dashboard.** Playwright clicks the actual buttons and pickers; each duration starts in the page at the user action and stops when the required lines are drawn in the DOM ([stop points](../docs/dashboard.md#browser-stop-points)). Repetitions: 3 warm-ups, then 30 launches of the two cases; after a reload, 30 opens of stored results that must be fetched, the same 30 again from the client cache, and 30 axis changes. Every attempt was correct, with no failure or timeout. A first run at `bc4d1ef` was discarded: a colour bug left the lines in the DOM without a visible stroke, which the stop points did not check yet. Since `c90560d`, a line counts only with a visible stroke.
 
 | Measure | median / p95 / max | Reading |
 | :--- | :--- | :--- |
-| Click → first readable chart (reference) | 359 / 363 / 463 ms | User-perceived `run_ready_s` for one case. About 0.6 % of the 60 s target. |
-| Click → both cases drawn in both charts | 734 / 741 / 838 ms | Two runs in sequence: each pays its worker start-up. |
-| Open a stored result, fetched | 32 / 32 / 59 ms | `stored_result_ready_s`, empty client cache. Target < 1 s. |
-| Open a stored result, cached | 16 / 18 / 18 ms | Rendering only. |
-| Change the curve axis | 14 / 17 / 25 ms | `curve_change_ready_s`, cached path. Target < 1 s. |
-| Peak RSS: application group / browser group / same-tick sum | 189 / 1,099 / 1,228 MiB | 50 ms sampling of `vtwin serve` with its workers, and of every process of the dedicated Chrome profile. |
+| Click → first readable chart (reference) | 362 / 468 / 495 ms | User-perceived `run_ready_s` for one case. About 0.6 % of the 60 s target. |
+| Click → both cases drawn in both charts | 741 / 877 / 958 ms | Two runs in sequence: each pays its worker start-up. |
+| Open a stored result, fetched | 32 / 32 / 63 ms | `stored_result_ready_s`, empty client cache. Target < 1 s. |
+| Open a stored result, cached | 16 / 17 / 17 ms | Rendering only. |
+| Change the curve axis | 14 / 17 / 17 ms | `curve_change_ready_s`, cached path. Target < 1 s. |
+| Peak RSS: application group / browser group / same-tick sum | 189 / 1,109 / 1,189 MiB | 50 ms sampling of `vtwin serve` with its workers, and of every process of the dedicated Chrome profile. |
 
-Dispersion is low (standard deviation 19 ms on the launch series, 5 ms or less elsewhere), with one slower launch per series in the raw data.
+Dispersion stays moderate: standard deviation 36 ms on the first chart and 53 ms on the two-case comparison, with a few launches about 100 ms slower in the raw data; 6 ms or less for opens and axis changes.
 
 ### Comparison with the November 12 API baseline
 
 | | API baseline, Nov 12 | Browser campaign, Dec 3 |
 | :--- | :--- | :--- |
-| Commit and OS | `e5c8ad3`, macOS 27.0 | `bc4d1ef`, macOS 27.2 |
+| Commit and OS | `e5c8ad3`, macOS 27.0 | `c90560d`, macOS 27.2 |
 | Client | Python `httpx`, polls status every 10 ms | Dashboard in Chrome, polls status every 100 ms |
 | Starts | Before the POST | At the click, in the page |
 | Stops | Series decoded in Python | Reference line drawn in the displacement chart |
 | Includes rendering | No | Yes: React state, Recharts, layout and paint |
-| Median, one case | 306 ms | 359 ms |
+| Median, one case | 306 ms | 362 ms |
 
-The two numbers are close because both are dominated by the worker start-up (≈ 0.3 s). The ~50 ms gap is not a rendering cost: it mixes the coarser 100 ms status polling, the browser fetch and parse, the drawing, and a different commit and OS. Neither series can be subtracted from the other span by span.
+The two numbers are close because both are dominated by the worker start-up (≈ 0.3 s). The ~55 ms gap is not a rendering cost: it mixes the coarser 100 ms status polling, the browser fetch and parse, the drawing, and a different commit and OS. Neither series can be subtracted from the other span by span.
 
 ### Proposals returned to #39
 
