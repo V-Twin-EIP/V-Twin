@@ -20,7 +20,7 @@ uv run --locked --extra api python scripts/smoke_dashboard.py
 | HTTP smoke: built UI, metadata, protected run, series, invalid case and missing token refused | PASS |
 | Launch URL fragment moved out of the address bar | PASS |
 | Both cases completed and compared: same stroke 86 mm, speed +100 %, period 15 ms | PASS |
-| Lines drawn in both charts | PASS |
+| Lines drawn with a visible stroke in both charts | PASS |
 | Invalid crank speed refused, field path `operating_point.crank_speed.value` shown | PASS |
 | CLI export imported and displayed as an import | PASS |
 
@@ -28,7 +28,7 @@ uv run --locked --extra api python scripts/smoke_dashboard.py
 
 ## Browser stop points
 
-A duration starts at the user action (`performance.now()` in the click or selection handler) and stops on the first animation frame where the required lines are drawn in the DOM: the `path` of each expected line has a non-empty geometry, in the chart container carrying the expected run identifiers and axis. An HTTP 200, a completed run status or a React state update does not count. The probes are in [`web/src/lib/timing.ts`](../web/src/lib/timing.ts) and unit-tested.
+A duration starts at the user action (`performance.now()` in the click or selection handler) and stops on the first animation frame where the required lines are drawn in the DOM: the `path` of each expected line has a non-empty geometry and a visible computed stroke, in the chart container carrying the expected run identifiers and axis. An HTTP 200, a completed run status or a React state update does not count. The probes are in [`web/src/lib/timing.ts`](../web/src/lib/timing.ts) and unit-tested.
 
 | Kind | Starts | First readable | Complete |
 | :--- | :--- | :--- | :--- |
