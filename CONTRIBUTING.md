@@ -29,6 +29,20 @@ Conventions the tools do not check, followed by the existing code:
 - **Immutable records.** Domain records are frozen dataclasses; numerical arrays are binary64 and checked for shape and finiteness at the engine boundary.
 - **Logs are structured.** Use the module logger with an `event` and a `run_id` in `extra`; never log tokens, headers or case contents.
 
+Examples, wrong on the left, expected on the right:
+
+| Avoid | Write instead | Why |
+| :--- | :--- | :--- |
+| `stroke = 86` | `stroke_m = 0.086` | SI inside, unit in the name: nobody has to guess mm or m. |
+| `def peak(values, unit: Optional[str] = None)` | `def peak(values: FloatArray, unit: str \| None = None) -> float` | Fully typed for mypy strict; `X \| None` instead of `Optional`. |
+| `def run(cases=[]):` | `def run(cases: list[KinematicCase] \| None = None) -> None:` | A mutable default is shared between calls (Ruff `B006`). |
+| `raise ValueError("bad speed")` | `raise InvalidInput("Case document is invalid.", details=[FieldIssue("operating_point.crank_speed.value", "Out of range.")])` | A domain error carries a stable `code` and the field path the UI shows. |
+| `except: pass` | `except OSError as error: raise StorageFailure(f"Cannot write export: {error.strerror}.") from error` | No silent failure; the message has no host path or secret. |
+| `archive = tarfile.open(path, "r:gz")  # noqa` | `archive = tarfile.open(path, "r:gz")  # noqa: SIM115 - closed by the with below` | A suppression names its rule and its reason. |
+| `from vtwin.adapters.http import app` in `domain/` | Depend on a protocol from `vtwin.ports` | Import Linter rejects the inner layer importing an adapter. |
+| `logger.info(f"run {run_id} done, token={token}")` | `logger.info("run_completed", extra={"event": "run_completed", "run_id": run_id})` | Structured, searchable, and never a token. |
+| `assert evaluate(case) == evaluate(case)` | `assert np.allclose(x, r * (1 - np.cos(theta)) + ..., rtol=1e-12)` | A model is checked against an independent analytical reference, not itself. |
+
 One command runs the four Python gates and writes `artifacts/python-quality.json`:
 
 ```sh
@@ -50,3 +64,18 @@ uv run --locked --extra api pytest
 ```sh
 npm --prefix web run check
 ```
+
+Examples, wrong on the left, expected on the right:
+
+| Avoid | Write instead | Why |
+| :--- | :--- | :--- |
+| `const label = "Run A";` | `const label = 'Run A'` | Prettier: single quotes, no semicolons. Run `npm --prefix web run format`. |
+| `const body: any = await response.json()` | `const body = (await response.json()) as { run: RunRecord }`, with `RunRecord` declared in `lib/api.ts` | No `any`: API shapes are typed once, in one place. |
+| `fetch('/api/v1/runs')` inside a component or `page.tsx` | `client.runs(50)` through `VTwinClient` in `lib/api.ts` | Session header, errors and paging handled in one client. |
+| Unit conversion or a maximum computed inside JSX | `summarize(result).maxSpeedMs` from `lib/results.ts` | Derivations stay pure and unit-tested; components only display. |
+| `// eslint-disable-next-line` | A comment line with the reason, then `// eslint-disable-next-line react-hooks/set-state-in-effect` | A suppression names its rule and says why. |
+| Editing `components/ui/button.tsx` for one screen | `<Button variant="outline" size="sm" className="self-start">` at the call site | `ui/` holds the shared shadcn primitives. |
+| `{speed} m/s` with a raw float | `{formatNumber(speed, 2)} m/s` in a `tabular` element | French number format, fixed digits, aligned figures. |
+| `className="uppercase text-4xl font-mono"` | `className="tabular text-2xl font-semibold"` | Interface rules: no uppercase, no oversized headings, no monospace. |
+| `localStorage.setItem('token', token)` or `console.log(token)` | `readSessionToken()` / `storeSessionToken()` in `lib/api.ts` | The token lives in `sessionStorage` for the tab only and is never logged. |
+| A test calling the real local API | `vi.stubGlobal('fetch', fakeApi())`, then assert on what the user sees (`screen.findByText`) | Unit tests are deterministic; real browser behaviour belongs to `scripts/smoke_dashboard.py`. |
