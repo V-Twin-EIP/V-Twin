@@ -30,6 +30,8 @@ npm --prefix web run build
 uv run --locked --extra api vtwin serve
 ```
 
+`uv run --locked --extra api vtwin` without a command opens an interactive shell (run, list, compare, background jobs); the [CLI guide](cli.md) describes every command.
+
 Open the launch URL printed on stderr, `http://127.0.0.1:8000/#session=…`; its fragment carries the per-launch session token for the run API. The startup screen checks the API connection. Stop the local process with Ctrl+C. The default launch expects `web/dist/index.html`; a missing build produces an actionable CLI error.
 
 Open the dashboard from the launch URL: **Lancer les deux calculs** runs the reference and variant cases one after the other, then overlays displacement and velocity on a shared crank-angle or time axis. The run pickers compare any two completed runs; **Importer un export CLI** displays a file produced by `vtwin export` when the HTTP path is not available. The card « Clic → premier graphique lisible » measures, in the browser, the delay from the click to the first rendered chart and to the full comparison; the values are also pushed to `window.__vtwinTimings` for the #46 bench.

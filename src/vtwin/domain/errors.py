@@ -50,6 +50,12 @@ class LimitExceeded(InvalidInput):
     code = "limit_exceeded"
 
 
+class IncompatibleComparison(InvalidInput):
+    """Two runs cannot be overlaid: different model, units, or an incomplete run."""
+
+    code = "incompatible_comparison"
+
+
 class UnsupportedModel(VTwinError):
     """The requested model, schema or version is not provided by this build."""
 
