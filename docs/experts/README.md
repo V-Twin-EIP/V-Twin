@@ -12,12 +12,8 @@ The three domains are prioritized according to four criteria:
 
 Each criterion is scored from 1 to 3 from lowest to highest.
 
-| Rank | Domain | Project impact | 
-
-Technical uncertainty | Project dependency | Project dependency
-
-Need for external expertise | Total |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Rank | Domain | Project impact | Technical uncertainty | Project dependency | Need for external expertise | Total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Thermodynamics / tribology / wear | 3 | 3 | 3 | 3 | 12/12 |
 | 2 | Vehicle data / signals acquisition | 3 | 3 | 2 | 3 | 11/12 |
 | 3 | Architecture / performance | 2 | 2 | 1 | 2 | 7/12 |
@@ -64,9 +60,10 @@ An external review would help identify potential bottlenecks and determine wheth
 
 | Target expert | Topic | Question to be sent | xpected outcome | Decision concerned | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Prof. Rob Dwyer-Joyce – University of Sheffield | Independent validation of the piston ring–cylinder liner friction model | For a piston ring–cylinder liner friction model, which independent measurement (e.g. oil-film thickness or friction force) would be the most suitable to validate our model, and under which operating conditions should it be performed? | Recommendation on the most relevant measurable parameter and the experimental conditions required for reliable validation | Definition of the model validation protocol and reference data (#4) | Prepared |
+| Prof. Rob Dwyer-Joyce – University of Sheffield | Independent validation of the piston ring–cylinder liner friction model | For a piston ring–cylinder liner friction model, which independent measurement (e.g. oil-film thickness or friction force) would be the most suitable to validate our model, and under which operating conditions should it be performed? | Recommendation on the most relevant measurable parameter and the experimental conditions required for reliable validation | Definition of the model validation protocol and reference data (#4) | feedback received |
 
 ## 5. Planned reviews
 
 | Review | Topic | Owner | Target date | Expected shareable proof |
 | :--- | :--- | :--- | :--- | :--- |
+| Tribology expert feedback | Piston ring–liner friction and wear model | Pacien | 2026-11-19 | Email response and two attached technical documents

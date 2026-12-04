@@ -2,6 +2,8 @@
 
 **Status:** working V1 baseline, October 18, 2026. Scoped to local single-user batch runs; future live telemetry storage remains subject to #32/#43.
 
+**Implementation status, December 3, 2026:** the demonstrator implements the execution part: one coordinator, one `spawn` worker per run with a timeout, publication by the coordinator after checksum verification, startup reconciliation, workspace lock and backup/restore. It does not implement a queue (a second submission is refused as busy) or cancellation. Storage is a filesystem catalogue with JSON records and NumPy `.npz` series behind the store port; SQLite and Parquet remain the target, to adopt when the SCN-001 output volume makes page reads or listing miss the < 1 s exploration target ([architecture](../README.md#as-built-in-the-demonstrator)).
+
 ## Decision
 
 Use one local coordinator/API process and **at most one numerical worker at a time** initially. A bounded queue holds accepted requests. Persist accepted jobs before acknowledging them, and execute the numerical engine in a child process so the API can continue serving status and completed results.

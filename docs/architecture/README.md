@@ -1,6 +1,6 @@
 # V-Twin architecture
 
-**Status:** working V1 baseline for [M1.1 #5](https://github.com/V-Twin-EIP/V-Twin/issues/5), reviewed October 26, 2026. Product constraints are confirmed; implementation choices below are documented engineering baselines to evaluate. The [study review and V1 arbitration](adr/0004-study-review-and-v1-boundary.md) records how Slakkos's studies and Adam's scenarios affect these decisions. The validation protocol in #4 and the workloads/KPIs in #3/#39 remain open.
+**Status:** working V1 baseline for [M1.1 #5](https://github.com/V-Twin-EIP/V-Twin/issues/5), reviewed October 26, 2026 and aligned with the running demonstrator on December 3, 2026. Product constraints are confirmed; implementation choices below are documented engineering baselines to evaluate. [As built in the demonstrator](#as-built-in-the-demonstrator) separates what runs today from the targets still open. The [study review and V1 arbitration](adr/0004-study-review-and-v1-boundary.md) records how Slakkos's studies and Adam's scenarios affect these decisions. The validation protocol in #4 and the workloads/KPIs in #3/#39 remain open.
 
 The first delivery runs a parameterized ring–liner case, records its results, and supports interactive 3D inspection, graphs, and a baseline/variant comparison. A dashboard-only mode provides configuration, execution, graphs, comparison, and export without initializing 3D. The later digital twin reuses the model and run contracts with recorded or acquired observations. Model execution remains usable without the interface.
 
@@ -10,15 +10,60 @@ Our team has experience with C/C++, Python, TypeScript, and React. We chose Next
 
 | Layer | Working V1 choice | Decision |
 | :--- | :--- | :--- |
-| Interface | Next.js (React), TypeScript, App Router; static export planned for local hosting. Migration from the existing Vue/Vite scaffold is pending. | [ADR 0001](adr/0001-local-application-and-ui-boundary.md). |
-| 3D and graphs | Three.js viewer adapter; Apache ECharts with Canvas/SVG for dashboard plots. 3D is optional per client/session. | [ADR 0001](adr/0001-local-application-and-ui-boundary.md). |
-| Local API | FastAPI, versioned HTTP/JSON contracts and OpenAPI; polling for batch status. | [ADR 0001](adr/0001-local-application-and-ui-boundary.md). |
+| Interface | Next.js (React), TypeScript, App Router, shadcn/ui; static export served by the local API. **Implemented** (#50/#51). | [ADR 0001](adr/0001-local-application-and-ui-boundary.md). |
+| 3D and graphs | Dashboard plots: shadcn chart component on Recharts (SVG) in the demonstrator, replacing the ECharts baseline. 3D: Three.js viewer adapter, not started (#24); optional per client/session. | [ADR 0001](adr/0001-local-application-and-ui-boundary.md). |
+| Local API | FastAPI, versioned HTTP/JSON contracts and OpenAPI; polling for batch status. **Implemented**, protected by a session token (#40). | [ADR 0001](adr/0001-local-application-and-ui-boundary.md). |
 | Reference numerical engine | Python, NumPy, SciPy; CPU execution, binary64 baseline, model-specific numerical policy. | [ADR 0002](adr/0002-reference-engine-and-numerical-policy.md). |
 | Optional native implementation | C++ behind the engine contract if model/library needs or measured costs justify it; pybind11 is a candidate binding. | [ADR 0002](adr/0002-reference-engine-and-numerical-policy.md). |
-| Local execution | One coordinator and at most one numerical child process at a time; bounded persisted job queue. | [ADR 0003](adr/0003-local-execution-and-storage.md). |
-| Persistence | SQLite catalogue, frozen JSON manifests/configuration, Parquet numerical histories through PyArrow. | [ADR 0003](adr/0003-local-execution-and-storage.md). |
+| Local execution | One coordinator and at most one numerical child process at a time. **Implemented** without a queue: a second submission is refused as busy (#8/#40). | [ADR 0003](adr/0003-local-execution-and-storage.md). |
+| Persistence | Target: SQLite catalogue, frozen JSON manifests/configuration, Parquet numerical histories through PyArrow. **Demonstrator:** filesystem workspace with JSON manifests and NumPy `.npz` series behind the same store port. | [ADR 0003](adr/0003-local-execution-and-storage.md). |
 
 The ADRs compare alternatives and link primary documentation. These choices are not benchmark results. The numerical method and physical tolerances depend on the selected equations and #4; live-telemetry transport/storage remain subjects of Slakkos's studies.
+
+## As built in the demonstrator
+
+What runs on `main` in December 2026, from a clean checkout, on Windows, macOS and Linux CI. It is the kinematic sandbox demo; the ring–liner models (#9–#13) and 3D (#24) are not part of it.
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser"]
+        Dash["Next.js static export<br/>shadcn/ui, Recharts"]
+    end
+    subgraph Serve["vtwin serve - one coordinator process"]
+        API["FastAPI /api/v1<br/>host, origin, session token"]
+        Coord["Coordinator<br/>one run at a time"]
+    end
+    Worker["Spawned worker process<br/>one per run, timeout"]
+    Engine["Slider-crank kinematics<br/>behind the engine port"]
+    Store[("Filesystem workspace<br/>staging/ and runs/<br/>JSON + .npz + checksums")]
+    CLI["vtwin CLI<br/>run, replay, resume, export, backup"]
+    Dash <-->|"HTTP on loopback"| API
+    API --> Coord
+    Coord -->|"run id"| Worker
+    Worker --> Engine
+    Worker -->|"checkpoints, series"| Store
+    Coord -->|"verify, publish, read"| Store
+    CLI -->|"same run service, exclusive lock"| Store
+```
+
+| Concern | Prototype choice running today | Target still open | Evidence |
+| :--- | :--- | :--- | :--- |
+| Run lifecycle and replay | Run service shared by CLI and API; frozen case and manifest; checkpoint per revolution; bit-identical replay. | Checkpoint of a state vector for ODE models (#9–#11). | [Runner guide](../runner.md), #8 tests. |
+| Execution | One coordinator; a fresh `spawn` worker per run; no queue, busy is refused. | Bounded persisted queue; a persistent worker if start-up cost matters. | [Error policy](errors-logging-security.md), [API baseline](../../benchmarks/reports/runner-api-baseline-2026-11-12.md): the worker start-up is ≈ 98 % of a demo run. |
+| Storage | Filesystem catalogue: staging and published directories, JSON records, NumPy `.npz` series, SHA-256 inventory, backup/restore. | SQLite catalogue and Parquet histories (ADR 0003). | #40 backup tests; API ramp: 1.45 s to read 1 M samples through 50 pages. |
+| Trust boundary | Loopback, host and origin allow-lists, per-launch token, bounded bodies and pages. | Cancellation endpoint; review when acquisition credentials exist. | #40 tests and policy page. |
+| Interface | Next.js static export, two-case comparison, CLI-export import, browser stop points. | 3D viewer, comparison report, persistent selection (#24). | [Dashboard verification](../dashboard.md), browser smoke in CI. |
+| Charts | shadcn chart on Recharts (SVG), display reduction above 4,000 points. | ECharts or min/max reduction if large series need it. | [Browser campaign](../../benchmarks/reports/browser-baseline-2026-12-03.md): curve change 14 ms at 721 samples. |
+
+### Choices still to confirm, and what decides them
+
+| Choice | Decided by |
+| :--- | :--- |
+| Fresh worker per run vs persistent worker | `run_ready_s` on the SCN-001 case (#11) on Pacien's and Divin's profiles: if the worker start-up stays a large share of the 60 s target, measure a persistent worker in #47. |
+| Filesystem workspace vs SQLite + Parquet | The SCN-001 output volume and the `stored_result_ready_s` series at that volume: switch when page reads or listing exceed the < 1 s target, keeping the store port unchanged. |
+| Recharts vs ECharts | Curve-change and stored-result readiness at SCN-001 volumes with the display reduction; ECharts only if Recharts misses the < 1 s target there. |
+| HTTP polling vs streaming | The 100 ms status polling is visible in the browser campaign; keep polling unless a live-progress requirement appears (#31/#42 decide telemetry separately). |
+| Python engine vs C++ | `simulation_rate` of the first film-thickness model (#11) against the time left in the 60 s target (ADR 0002). |
 
 ## Components and dependencies
 
@@ -147,7 +192,7 @@ flowchart TB
     subgraph PC["User computer - Windows, macOS, or Linux"]
         subgraph Browser["Browser"]
             UI["Next.js React and TypeScript dashboard"]
-            Charts["ECharts Canvas or SVG"]
+            Charts["Chart adapter - Recharts today"]
             Viewer["Optional lazy-loaded Three.js viewer"]
             UI --> Charts
             UI --> Viewer
@@ -174,7 +219,7 @@ flowchart TB
     end
 ```
 
-The normal local launch serves the built UI and `/api/v1` from the same loopback origin; Node is a build/development dependency rather than a numerical runtime. The selected Next.js frontend will use static export for local hosting and a configured local API connection during development. The existing scaffold still uses Vite; migrating the build, development setup and smoke checks remains implementation work. The [foundation guide](../development.md) documents the current startup/metadata API and commands. The worker, job lifecycle, persistence, and simulation contracts below remain the target architecture for subsequent issues.
+The normal local launch serves the built UI and `/api/v1` from the same loopback origin; Node is a build/development dependency rather than a numerical runtime. The Next.js frontend is a static export served by the local API, with a configurable API origin during development. The [development guide](../development.md) documents the commands. The worker, job lifecycle and persistence below describe the target; [As built in the demonstrator](#as-built-in-the-demonstrator) lists what is implemented today.
 
 Persist a queued run before acknowledging it, then transition through `queued`, `running`, and a terminal `completed`, `failed`, `cancelled`, or `interrupted` state. A cancellation request is an event while work stops; it is not immediate success. Bound queue length, simulation duration, output volume, and result-query sizes. Initial limits are selected and measured in #39 rather than inferred from the 16 GB reference-system capacity.
 
@@ -275,5 +320,6 @@ Structured logs carry run IDs, component, severity, and actionable error codes w
 | Future acquisition and telemetry | #30/#31: real hardware/signals and live transport evidence. No live-vehicle interface is implemented by this design. |
 | Future history store | #32/#43: InfluxDB/TimescaleDB comparison for the twin; compare against actual read/write/retention workloads. Local sandbox catalogue/artifacts have the separate ADR 0003 scope. |
 | Model evaluation and expert review | #33 informs the wear formulation; #37 challenges architecture choices with external expertise and records changes. |
+| Prototype choices of the demonstrator | See [Choices still to confirm](#choices-still-to-confirm-and-what-decides-them): each names the measurement or trial that decides its future. |
 
 Slakkos's four studies are available in PR #49. [ADR 0004](adr/0004-study-review-and-v1-boundary.md) records the accepted V1 boundaries, deferred recommendations and evidence gates, using Adam's SCN-001/CONF-A as the nominal-case identity. #5 stays in progress while #4 and the outstanding POC/benchmark acceptance evidence are open; architecture decisions do not imply completed physical models or measured product performance.

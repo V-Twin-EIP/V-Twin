@@ -1,18 +1,30 @@
 # Performance tracking
 
-**PF.1 #39:** [KPI definitions, targets and protocol](../docs/performance.md). Initial tracking state: **October 19, 2026**. This table records missing measurements explicitly; it is not a performance baseline.
+**PF.1 #39:** [KPI definitions, targets and protocol](../docs/performance.md). Register created on October 19, 2026 and updated on December 3, 2026. It records measured values with their perimeter and every metric still missing; no technical budget is adopted.
 
-## Initial KPI register
+## KPI register
 
-| Metric | User expectation | Measured baseline | Adopted technical budget | Next evidence |
-| :--- | :--- | :--- | :--- | :--- |
-| Primary: single-run `run_ready_s` | ≤ 60 s per calculation, through usable initial graphs. | Browser path not measured. API part on the kinematic demo, Raphael's M4: median 306 ms, p95 447 ms, max 457 ms (30 runs, [Nov 12](reports/runner-api-baseline-2026-11-12.md)). | Stage allocations unset. | Measure the browser path with #51; freeze the SCN-001 case #3/#4. |
-| Primary: `simulation_rate` | Batch workflow; no real-time requirement. | Kinematic demo only: 312 s_sim/s_wall aggregate (closed-form model; not indicative of the tribology model). | Minimum unset. | Re-measure with the first ODE/contact model. |
-| Primary: `peak_sampled_app_rss_bytes` | Usable on the reported 16 GB Pacien and Divin profiles, including dashboard-only operation. | Without browser, M4: idle coordinator 96 MiB; nominal coordinator + worker 170 MiB; 347 MiB at 1 M output samples. | RSS cap/headroom unset. | Add the browser group with #51; run on Pacien's and Divin's machines. |
-| Supporting: stored-result/curve readiness | < 1 s, including required retrieval and rendering. | API retrieval and decoding only: 1.4 ms median for 721 samples; 1.45 s for 1 M samples (50 pages). Rendering not measured. | Per-stage/query budgets unset. | Measure chart rendering with #51. |
-| Future twin: telemetry p95 | To define for the acquisition/consumer workflow. | Not measured. | Unset. | Signals/clock/payload/workload from #2/#35/#42. |
+Updated **December 3, 2026**. Every measured value is on the kinematic demo workload ([kinematic-demo-v1](workloads/kinematic-demo-v1.json)), not on the SCN-001 ring–liner case. Machines tested: Raphael's MacBook Pro M4 / 16 GB only.
 
-We set targets of **one minute per calculation** and **less than one second for result exploration**. Neither target is a measurement. There is no published engine timing, memory qualification or adopted regression threshold yet.
+| Metric | User expectation | Measured, with variability | Perimeter and conditions | Adopted budget | Still unavailable |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Primary: `run_ready_s`, one case | ≤ 60 s per calculation, through usable initial graphs. | **362 ms** median, p95 468 ms, max 495 ms, sd 36 ms (30/30 correct, [Dec 3](reports/browser-baseline-2026-12-03.md)). API part alone: 306 ms median, p95 447 ms ([Nov 12](reports/runner-api-baseline-2026-11-12.md)). | Browser: click → reference line drawn, Chrome 158 headless, `c90560d`. API: POST → series decoded, Python client, `e5c8ad3`. | Unset. | Visible-window campaign; Pacien and Divin profiles; SCN-001 case. |
+| Two-case comparison (supporting) | Measured separately; not part of the 60 s target. | 741 ms median, p95 877 ms, max 958 ms. | Both cases run in sequence; each pays a worker start-up. | Unset. | Same as above. |
+| Primary: `simulation_rate` | Batch workflow; no real-time requirement. | 312 s_sim/s_wall aggregate (Nov 12). | Closed-form kinematics: not indicative of an ODE or contact model. | Minimum unset. | Any rate from the film-thickness model (#11). |
+| Primary: `peak_sampled_app_rss_bytes` | Usable on the 16 GB Pacien and Divin profiles, including dashboard-only operation. | Application group 189 MiB, browser group 1,109 MiB, same-tick sum 1,189 MiB (Dec 3). Without browser: 170 MiB nominal, 347 MiB at 1 M samples (Nov 12). | 50 ms sampling, shared pages counted once per process; headless Chrome profile dedicated to the bench. | Cap and headroom unset. | Visible-window browser memory; integrated-graphics profile; paging indicators. |
+| Supporting: `stored_result_ready_s` | < 1 s, including retrieval and rendering. | 32 ms median fetched (p95 32, max 63, sd 6); 16 ms from the client cache. | Empty client cache after a page reload; 721 samples per run. | Unset. | Large outputs: API retrieval alone takes 1.45 s at 1 M samples (Nov 12). |
+| Supporting: `curve_change_ready_s` | < 1 s. | 14 ms median, p95 17 ms, max 17 ms, sd 1 ms. | Angle ↔ time axis change, cached data. | Unset. | Curve change at SCN-001 output volumes. |
+| Future twin: telemetry p95 | To define for the acquisition/consumer workflow. | Not measured by #46. The MQTT POC (#35) reports its own synthetic latencies. | — | Unset. | Signals, clock, payload and workload from #2/#35/#42. |
+
+We set targets of **one minute per calculation** and **less than one second for result exploration**. They remain user expectations. The measured values show the demo path far below them; they do not qualify the reference machines or the physical case, so no budget is adopted.
+
+### Conditions to reproduce on the ring–liner case (#11) before setting budgets
+
+1. **Freeze the case.** Geometry, ring load, sliding speed profile, prescribed temperature and viscosity law of SCN-001/CONF-A, with sources (#3), and the oil variant changing a single parameter. Record its hash in a new workload file next to [sandbox-nominal-v1](workloads/sandbox-nominal-v1.json).
+2. **Freeze the numerical policy and the outputs.** Formulation, solver, tolerances and grid of the film-thickness model; observables (minimum film thickness, friction force), units, sample count and bytes per run. Re-run the correctness check of #4 before any timing.
+3. **Use the same stop points and repetitions.** `scripts/benchmark_browser.py` with the same rules: 3 warm-ups, 30 launches, 30 fetched opens after a reload, 30 cached opens, 30 curve changes, and the memory groups. Record failures and timeouts with the successful attempts.
+4. **Measure on the reference profiles with a visible window.** Pacien's i5-1135G7 / Iris Xe and Divin's i5-7300HQ / GTX 1050 Ti, both 16 GB, with `--headed`, after completing their environment inventories. Keep each machine's series separate.
+5. **Then derive budgets.** Compare `run_ready_s` with 60 s and the exploration series with 1 s on the slowest reference profile; take the engine span from the run KPIs to set a minimum `simulation_rate`; propose an RSS cap from the browser and application peaks with the OS headroom. Record each proposal with its workload revision, machine and raw report, as [the protocol](../docs/performance.md#budget-adoption-after-baseline) requires.
 
 ## Machine register
 
@@ -87,3 +99,48 @@ These are proposals from one machine and a demo workload, not adopted budgets.
 - Result reads: keep pages at 20 000 samples, and cache the verified series per run or move to a column format before raising output limits. The < 1 s exploration target holds up to about 360 000 samples on this path (354 ms).
 - Memory: the measured application group stays below 0.4 GiB without browser at the 1 M-sample limit, so the current output limit is compatible with a 16 GB machine. Confirm on Pacien's and Divin's machines before setting a cap.
 - CI: `tests/test_benchmark_runner.py` runs the reduced `--quick` campaign on every OS and checks behaviour and correctness only. No timing threshold is set, because shared runners vary.
+
+## December 3 browser campaign (#46)
+
+[Report](reports/browser-baseline-2026-12-03.md) and [raw records](reports/browser-baseline-2026-12-03.json), recorded on `raphael-m4-16gb` at commit `c90560d` with no tracked change, Google Chrome 158 headless, viewport 1440 × 900. Workload: [kinematic-demo-v1](workloads/kinematic-demo-v1.json). Reproduce with:
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+uv run --locked --extra api python scripts/benchmark_browser.py --label raphael-m4-16gb --output benchmarks/reports/browser-baseline-<date>.json
+```
+
+Add `--headed` to drive a visible Chrome window, as the protocol prefers for a reference campaign.
+
+**Path measured: the real dashboard.** Playwright clicks the actual buttons and pickers; each duration starts in the page at the user action and stops when the required lines are drawn in the DOM ([stop points](../docs/dashboard.md#browser-stop-points)). Repetitions: 3 warm-ups, then 30 launches of the two cases; after a reload, 30 opens of stored results that must be fetched, the same 30 again from the client cache, and 30 axis changes. Every attempt was correct, with no failure or timeout. A first run at `bc4d1ef` was discarded: a colour bug left the lines in the DOM without a visible stroke, which the stop points did not check yet. Since `c90560d`, a line counts only with a visible stroke.
+
+| Measure | median / p95 / max | Reading |
+| :--- | :--- | :--- |
+| Click → first readable chart (reference) | 362 / 468 / 495 ms | User-perceived `run_ready_s` for one case. About 0.6 % of the 60 s target. |
+| Click → both cases drawn in both charts | 741 / 877 / 958 ms | Two runs in sequence: each pays its worker start-up. |
+| Open a stored result, fetched | 32 / 32 / 63 ms | `stored_result_ready_s`, empty client cache. Target < 1 s. |
+| Open a stored result, cached | 16 / 17 / 17 ms | Rendering only. |
+| Change the curve axis | 14 / 17 / 17 ms | `curve_change_ready_s`, cached path. Target < 1 s. |
+| Peak RSS: application group / browser group / same-tick sum | 189 / 1,109 / 1,189 MiB | 50 ms sampling of `vtwin serve` with its workers, and of every process of the dedicated Chrome profile. |
+
+Dispersion stays moderate: standard deviation 36 ms on the first chart and 53 ms on the two-case comparison, with a few launches about 100 ms slower in the raw data; 6 ms or less for opens and axis changes.
+
+### Comparison with the November 12 API baseline
+
+| | API baseline, Nov 12 | Browser campaign, Dec 3 |
+| :--- | :--- | :--- |
+| Commit and OS | `e5c8ad3`, macOS 27.0 | `c90560d`, macOS 27.2 |
+| Client | Python `httpx`, polls status every 10 ms | Dashboard in Chrome, polls status every 100 ms |
+| Starts | Before the POST | At the click, in the page |
+| Stops | Series decoded in Python | Reference line drawn in the displacement chart |
+| Includes rendering | No | Yes: React state, Recharts, layout and paint |
+| Median, one case | 306 ms | 362 ms |
+
+The two numbers are close because both are dominated by the worker start-up (≈ 0.3 s). The ~55 ms gap is not a rendering cost: it mixes the coarser 100 ms status polling, the browser fetch and parse, the drawing, and a different commit and OS. Neither series can be subtracted from the other span by span.
+
+### Proposals returned to #39
+
+- The click-to-chart target is met by a wide margin on this machine and workload. The remaining fixed costs are the worker start-up and the 100 ms status polling; both are candidates for #47 once the physical model makes them visible.
+- Stored-result and curve-change readiness are far below 1 s at 721 samples. Re-measure them at the output volumes the SCN-001 case will produce before adopting a budget.
+- The browser group dominates memory (≈ 1.1 GiB headless, shared pages counted). Measure it with a visible window on Pacien's integrated-graphics profile before proposing a cap.
+- Same command on Pacien's machine: `--label pacien-16gb-igpu --headed`; on Divin's: `--label divin-16gb-gtx1050ti --headed`.
