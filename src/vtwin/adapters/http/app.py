@@ -45,6 +45,7 @@ _RUN_PATH = re.compile(r"^/api/v1/runs/(run-\d{8}T\d{6}Z-[0-9a-f]{8})(?:/|$)")
 STATUS_BY_CODE = {
     "invalid_input": 422,
     "limit_exceeded": 422,
+    "incompatible_comparison": 422,
     "unsupported_model": 422,
     "unauthorized": 401,
     "forbidden_origin": 403,

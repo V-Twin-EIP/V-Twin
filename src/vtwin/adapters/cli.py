@@ -1,5 +1,6 @@
 """Portable developer commands; HTTP dependencies are imported only for serve.
 
+``vtwin`` without a command opens the interactive shell (``vtwin.adapters.shell``).
 Run and backup commands print one JSON document on stdout; logs go to stderr.
 Exit codes: 0 success, 1 failed run or replay mismatch, 2 invalid input or
 usage, 3 lifecycle conflict (busy, unknown run, wrong state), 4 storage or
@@ -164,6 +165,104 @@ def _exit_code(error: Exception) -> int:
     return 1
 
 
+def _resolve_run_id(store: Any, value: str) -> str:
+    """Accept a full run ID, or a unique prefix or suffix such as the 8-character tail."""
+    from vtwin.domain.errors import InvalidInput, RunNotFound
+    from vtwin.domain.runs import RUN_ID_PATTERN
+
+    if RUN_ID_PATTERN.fullmatch(value):
+        return value
+    matches = [
+        run_id for run_id in store.list_runs() if run_id.endswith(value) or run_id.startswith(value)
+    ]
+    if not matches:
+        raise RunNotFound(f"No run matches {value!r}.")
+    if len(matches) > 1:
+        raise InvalidInput(f"{value!r} matches {len(matches)} runs; give more characters.")
+    return str(matches[0])
+
+
+def _list_command(args: argparse.Namespace) -> int:
+    """Print the most recent runs, newest first, without taking the workspace lock."""
+    from vtwin.adapters.storage.filesystem import FileRunStore
+    from vtwin.domain.errors import VTwinError
+
+    data_dir = _data_dir(args)
+    try:
+        store = FileRunStore(data_dir)
+        ids = sorted(store.list_runs(), reverse=True)[: args.limit]
+        runs = [store.read_status(run_id) for run_id in ids]
+    except VTwinError as error:
+        _emit({"ok": False, "error": error.to_dict()})
+        return _exit_code(error)
+    _emit({"ok": True, "workspace": str(data_dir), "runs": runs})
+    return 0
+
+
+def _load_compared(store: Any, value: str) -> Any:
+    """A run of the workspace, or a ``vtwin export`` file when the value is a file path."""
+    from vtwin.application.comparison import RunData
+    from vtwin.domain.errors import InvalidInput
+
+    path = Path(value).expanduser()
+    if value.endswith(".json") and path.is_file():
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise InvalidInput(f"Cannot read export file {path.name}.") from error
+        if not isinstance(document, dict) or document.get("record_type") != "run_export":
+            raise InvalidInput(f"{path.name} is not a vtwin export file.")
+        status = document.get("status") or {}
+        return RunData(
+            run_id=str(document["run_id"]),
+            origin="import",
+            manifest=document["manifest"],
+            series={name: item["values"] for name, item in document["series"].items()},
+            state=status.get("state"),
+            created_at_utc=status.get("created_at_utc"),
+        )
+    run_id = _resolve_run_id(store, value)
+    status = store.read_status(run_id)
+    published = store.location(run_id) == "published"
+    return RunData(
+        run_id=run_id,
+        origin="workspace",
+        manifest=store.read_manifest(run_id),
+        series=store.read_series(run_id) if published else {},
+        state=status.get("state"),
+        created_at_utc=status.get("created_at_utc"),
+    )
+
+
+def _compare_command(args: argparse.Namespace) -> int:
+    """Compare two runs and optionally write the report as Markdown or JSON (#24)."""
+    from vtwin.adapters.storage.filesystem import FileRunStore
+    from vtwin.application.comparison import comparison_report, report_markdown
+    from vtwin.domain.errors import StorageFailure, VTwinError
+
+    try:
+        store = FileRunStore(_data_dir(args))
+        report = comparison_report(_load_compared(store, args.a), _load_compared(store, args.b))
+        output = None
+        if args.output:
+            output = Path(args.output).expanduser()
+            text = (
+                report_markdown(report)
+                if output.suffix.lower() == ".md"
+                else json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+            )
+            try:
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(text, encoding="utf-8")
+            except OSError as error:
+                raise StorageFailure(f"Cannot write report: {error.strerror}.") from None
+    except VTwinError as error:
+        _emit({"ok": False, "error": error.to_dict()})
+        return _exit_code(error)
+    _emit({"ok": True, "output": str(output.resolve()) if output else None, "report": report})
+    return 0
+
+
 def _run_command(args: argparse.Namespace) -> int:
     from vtwin.adapters.observability import configure_logging
     from vtwin.adapters.storage.filesystem import WorkspaceLock
@@ -177,6 +276,8 @@ def _run_command(args: argparse.Namespace) -> int:
         service = create_run_service(data_dir)
         with WorkspaceLock(data_dir):
             service.reconcile()
+            if run_id is not None:
+                run_id = args.run_id = _resolve_run_id(service.store, run_id)
             if args.command == "run":
                 try:
                     raw = Path(args.case).read_bytes()
@@ -221,6 +322,7 @@ def _export_command(args: argparse.Namespace) -> int:
     data_dir = _data_dir(args)
     try:
         store = FileRunStore(data_dir)
+        args.run_id = _resolve_run_id(store, args.run_id)
         if store.location(args.run_id) != "published":
             raise RunStateConflict(f"{args.run_id} is not completed.")
         manifest = store.read_manifest(args.run_id)
@@ -265,7 +367,7 @@ def main(argv: list[str] | None = None) -> int:
         default=os.getenv("VTWIN_LOG_FORMAT"),
         help="Structured logs on stderr. Default: json for serve, text otherwise",
     )
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command")
     commands.add_parser(
         "check-numerics", help="Check an analytical ODE, independent of engine models"
     )
@@ -297,6 +399,15 @@ def main(argv: list[str] | None = None) -> int:
     ):
         command = commands.add_parser(name, help=text)
         command.add_argument("run_id")
+    listing = commands.add_parser("list", help="List the most recent runs, newest first")
+    listing.add_argument("--limit", type=int, default=20, help="Number of runs (default 20)")
+    compare = commands.add_parser(
+        "compare", help="Compare two runs and write the comparison report (Markdown or JSON)"
+    )
+    compare.add_argument("a", help="Run A: run ID, its last 8 characters, or an export file")
+    compare.add_argument("b", help="Run B: run ID, its last 8 characters, or an export file")
+    compare.add_argument("--output", help="Write the report; .md gives Markdown, else JSON")
+    commands.add_parser("shell", help="Interactive shell (same as vtwin without a command)")
     export = commands.add_parser("export", help="Write a completed run as one JSON file")
     export.add_argument("run_id")
     export.add_argument("--output", required=True)
@@ -304,12 +415,20 @@ def main(argv: list[str] | None = None) -> int:
     backup_commands = backup.add_subparsers(dest="backup_command", required=True)
     backup_commands.add_parser("create", help="Archive published runs").add_argument("archive")
     backup_commands.add_parser("restore", help="Verify and restore runs").add_argument("archive")
-    for name in ("serve", "run", "resume", "replay", "show", "export"):
+    for name in ("serve", "run", "resume", "replay", "show", "export", "list", "compare", "shell"):
         commands.choices[name].add_argument("--data-dir", help=data_help)
     for name in ("create", "restore"):
         backup_commands.choices[name].add_argument("--data-dir", help=data_help)
 
     args = parser.parse_args(argv)
+    if args.command in {None, "shell"}:
+        from vtwin.adapters.shell import run_shell
+
+        return run_shell(getattr(args, "data_dir", None))
+    if args.command == "list":
+        return _list_command(args)
+    if args.command == "compare":
+        return _compare_command(args)
     if args.command == "serve":
         return _serve(args, parser)
     if args.command in {"run", "resume", "replay", "show"}:
