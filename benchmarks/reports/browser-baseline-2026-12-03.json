@@ -1,0 +1,2262 @@
+{
+  "record_type": "browser_benchmark",
+  "schema_version": "1.0.0",
+  "protocol_version": "1.0.0",
+  "captured_at_utc": "2026-12-03T13:54:58.090138Z",
+  "quick": false,
+  "product_baseline": false,
+  "path_measured": "Browser dashboard (real clicks) \u2192 local API \u2192 spawned worker \u2192 paginated JSON series \u2192 Recharts lines drawn in the DOM",
+  "command": "python scripts/benchmark_browser.py --label raphael-m4-16gb --output benchmarks/reports/browser-baseline-2026-12-03.json",
+  "workload": "benchmarks/workloads/kinematic-demo-v1.json (reference 2000 rpm and variant 4000 rpm, 721 samples each)",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.88",
+    "headless": true,
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "environment": {
+    "record_type": "environment_inventory",
+    "schema_version": "1.0.0",
+    "captured_at_utc": "2026-12-03T13:55:37.313995+00:00",
+    "machine_label": "raphael-m4-16gb",
+    "hardware": {
+      "os": "Darwin",
+      "os_release": "27.2.0",
+      "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:07 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8132",
+      "architecture": "arm64",
+      "cpu_model": "Apple M4",
+      "logical_cpu_count": 10,
+      "physical_cpu_count": 10,
+      "physical_memory_bytes": 17179869184
+    },
+    "software": {
+      "python": "3.13.16",
+      "python_implementation": "CPython",
+      "node": "v24.18.1",
+      "packages": {
+        "vtwin": "0.1.0",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "psutil": "7.2.2"
+      }
+    },
+    "source": {
+      "commit": "c90560dab0dca7151e9917197d750d9fdf8b8a8a",
+      "worktree_dirty": true,
+      "lockfiles_sha256": {
+        "uv.lock": "e8239d1cf98c2b383c630ec8b1a2eab80d161aa96a48f97e384b14f6ef60f8e6",
+        "web/package-lock.json": "f7ebd967bbab1973a2393379550f538e07b3b2692caf468f3bcc57ecb85a9538"
+      }
+    },
+    "clock": {
+      "name": "time.perf_counter_ns",
+      "implementation": "mach_absolute_time()",
+      "monotonic": true,
+      "resolution_s": 4.166666666666666e-08
+    },
+    "manual_context": {
+      "browser_name": "Google Chrome",
+      "browser_version": "158.0.8127.88",
+      "graphics_reported": null,
+      "power_mode": null,
+      "display_css_pixels": null,
+      "device_pixel_ratio": null,
+      "background_workload": null,
+      "blas_backend_and_thread_count": null,
+      "storage_medium_and_free_space": null
+    },
+    "performance_measurements": null,
+    "reference_machine_qualified": false
+  },
+  "source": {
+    "commit": "c90560dab0dca7151e9917197d750d9fdf8b8a8a",
+    "tracked_changes": false
+  },
+  "python": "3.13.16",
+  "counts": {
+    "warmups": 3,
+    "runs_measured": 30,
+    "runs_correct": 30,
+    "opens_fetched": 30,
+    "opens_cached": 30,
+    "axes": 30,
+    "fetched_opens_served_from_cache": 0
+  },
+  "summary": {
+    "run_first": {
+      "count": 30,
+      "median": 362.34999999962747,
+      "p95_nearest_rank": 468.09999999962747,
+      "minimum": 355.8999999994412,
+      "maximum": 494.90000000037253,
+      "stdev": 35.57302041722582
+    },
+    "run_complete": {
+      "count": 30,
+      "median": 741.3499999996275,
+      "p95_nearest_rank": 877.1000000005588,
+      "minimum": 730.0999999996275,
+      "maximum": 957.5999999996275,
+      "stdev": 52.81131496662956
+    },
+    "open_fetched": {
+      "count": 30,
+      "median": 31.59999999962747,
+      "p95_nearest_rank": 32.5,
+      "minimum": 31,
+      "maximum": 62.59999999962747,
+      "stdev": 5.663962505534509
+    },
+    "open_cached": {
+      "count": 30,
+      "median": 15.799999999813735,
+      "p95_nearest_rank": 17.299999999813735,
+      "minimum": 14.799999999813735,
+      "maximum": 17.40000000037253,
+      "stdev": 0.6876914572126929
+    },
+    "axis": {
+      "count": 30,
+      "median": 14.5,
+      "p95_nearest_rank": 16.700000000186265,
+      "minimum": 13.5,
+      "maximum": 17.40000000037253,
+      "stdev": 0.9200199898104009
+    }
+  },
+  "memory": {
+    "interval_s": 0.05,
+    "samples": 553,
+    "collection_errors": 0,
+    "groups": {
+      "app": "vtwin serve process and descendants (spawned workers)",
+      "browser": "Chrome processes of the dedicated benchmark profile"
+    },
+    "idle_before_browser": {
+      "samples": 14,
+      "peak_app_rss_bytes": 100106240,
+      "peak_browser_rss_bytes": 0,
+      "peak_sum_rss_bytes": 100106240,
+      "max_app_processes": 1,
+      "max_browser_processes": 0
+    },
+    "campaign": {
+      "samples": 553,
+      "peak_app_rss_bytes": 198508544,
+      "peak_browser_rss_bytes": 1163149312,
+      "peak_sum_rss_bytes": 1247100928,
+      "max_app_processes": 4,
+      "max_browser_processes": 9
+    }
+  },
+  "raw": {
+    "browser": {
+      "name": "Google Chrome",
+      "version": "158.0.8127.88"
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "headless": true,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "warmups": 3,
+    "attempts": 30,
+    "runs": [
+      {
+        "index": 0,
+        "warmup": true,
+        "wallStart": 1796306100186,
+        "wallEnd": 1796306101067,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:00.223Z",
+          "firstChartMs": 416.20000000018626,
+          "completeMs": 803.2000000001863,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 13,
+          "peak_app_rss_bytes": 198295552,
+          "peak_browser_rss_bytes": 985219072,
+          "peak_sum_rss_bytes": 1133166592,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 1,
+        "warmup": true,
+        "wallStart": 1796306101067,
+        "wallEnd": 1796306101997,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:01.104Z",
+          "firstChartMs": 470.79999999981374,
+          "completeMs": 852.4000000003725,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 13,
+          "peak_app_rss_bytes": 198246400,
+          "peak_browser_rss_bytes": 1000783872,
+          "peak_sum_rss_bytes": 1198718976,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 2,
+        "warmup": true,
+        "wallStart": 1796306102002,
+        "wallEnd": 1796306102823,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:02.038Z",
+          "firstChartMs": 365.20000000018626,
+          "completeMs": 745.7000000001863,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 198344704,
+          "peak_browser_rss_bytes": 1012170752,
+          "peak_sum_rss_bytes": 1204060160,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "wallStart": 1796306102824,
+        "wallEnd": 1796306103635,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:02.854Z",
+          "firstChartMs": 362.29999999981374,
+          "completeMs": 743.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 196296704,
+          "peak_browser_rss_bytes": 1035681792,
+          "peak_sum_rss_bytes": 1231716352,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 4,
+        "warmup": false,
+        "wallStart": 1796306103636,
+        "wallEnd": 1796306104565,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:03.671Z",
+          "firstChartMs": 367,
+          "completeMs": 857.0999999996275,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 13,
+          "peak_app_rss_bytes": 198443008,
+          "peak_browser_rss_bytes": 1039106048,
+          "peak_sum_rss_bytes": 1236811776,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 5,
+        "warmup": false,
+        "wallStart": 1796306104567,
+        "wallEnd": 1796306105391,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:04.604Z",
+          "firstChartMs": 366.29999999981374,
+          "completeMs": 746.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 198508544,
+          "peak_browser_rss_bytes": 1048412160,
+          "peak_sum_rss_bytes": 1246281728,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 6,
+        "warmup": false,
+        "wallStart": 1796306105391,
+        "wallEnd": 1796306106417,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:05.421Z",
+          "firstChartMs": 468.09999999962747,
+          "completeMs": 957.5999999996275,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 14,
+          "peak_app_rss_bytes": 198475776,
+          "peak_browser_rss_bytes": 1049100288,
+          "peak_sum_rss_bytes": 1247100928,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 7,
+        "warmup": false,
+        "wallStart": 1796306106417,
+        "wallEnd": 1796306107238,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:06.454Z",
+          "firstChartMs": 364.59999999962747,
+          "completeMs": 744.3999999994412,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 180633600,
+          "peak_browser_rss_bytes": 922632192,
+          "peak_sum_rss_bytes": 1101643776,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 8,
+        "warmup": false,
+        "wallStart": 1796306107247,
+        "wallEnd": 1796306108058,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:07.271Z",
+          "firstChartMs": 364.59999999962747,
+          "completeMs": 746.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 180469760,
+          "peak_browser_rss_bytes": 927645696,
+          "peak_sum_rss_bytes": 1107542016,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 9,
+        "warmup": false,
+        "wallStart": 1796306108058,
+        "wallEnd": 1796306108873,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:08.088Z",
+          "firstChartMs": 362.40000000037253,
+          "completeMs": 743.9000000003725,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 155205632,
+          "peak_browser_rss_bytes": 943407104,
+          "peak_sum_rss_bytes": 1094074368,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 10,
+        "warmup": false,
+        "wallStart": 1796306108875,
+        "wallEnd": 1796306109708,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:08.921Z",
+          "firstChartMs": 365.6000000005588,
+          "completeMs": 746.4000000003725,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 157696000,
+          "peak_browser_rss_bytes": 953352192,
+          "peak_sum_rss_bytes": 1110900736,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 11,
+        "warmup": false,
+        "wallStart": 1796306109708,
+        "wallEnd": 1796306110547,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:09.738Z",
+          "firstChartMs": 361.70000000018626,
+          "completeMs": 745.5999999996275,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 157958144,
+          "peak_browser_rss_bytes": 955629568,
+          "peak_sum_rss_bytes": 1113145344,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 12,
+        "warmup": false,
+        "wallStart": 1796306110548,
+        "wallEnd": 1796306111374,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:10.589Z",
+          "firstChartMs": 366.6000000005588,
+          "completeMs": 749.2000000001863,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 157728768,
+          "peak_browser_rss_bytes": 956121088,
+          "peak_sum_rss_bytes": 1112539136,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 13,
+        "warmup": false,
+        "wallStart": 1796306111375,
+        "wallEnd": 1796306112189,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:11.404Z",
+          "firstChartMs": 364,
+          "completeMs": 745.8999999994412,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 160382976,
+          "peak_browser_rss_bytes": 958529536,
+          "peak_sum_rss_bytes": 1116618752,
+          "max_app_processes": 4,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 14,
+        "warmup": false,
+        "wallStart": 1796306112191,
+        "wallEnd": 1796306113162,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:12.245Z",
+          "firstChartMs": 494.90000000037253,
+          "completeMs": 877.1000000005588,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 13,
+          "peak_app_rss_bytes": 158023680,
+          "peak_browser_rss_bytes": 959725568,
+          "peak_sum_rss_bytes": 1117503488,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 15,
+        "warmup": false,
+        "wallStart": 1796306113162,
+        "wallEnd": 1796306113967,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:13.187Z",
+          "firstChartMs": 361.80000000074506,
+          "completeMs": 743.1000000005588,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 157958144,
+          "peak_browser_rss_bytes": 960675840,
+          "peak_sum_rss_bytes": 1118453760,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 16,
+        "warmup": false,
+        "wallStart": 1796306113970,
+        "wallEnd": 1796306114889,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:14.003Z",
+          "firstChartMs": 467.69999999925494,
+          "completeMs": 847.0999999996275,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 13,
+          "peak_app_rss_bytes": 157925376,
+          "peak_browser_rss_bytes": 966377472,
+          "peak_sum_rss_bytes": 1124188160,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 17,
+        "warmup": false,
+        "wallStart": 1796306114890,
+        "wallEnd": 1796306115688,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:14.920Z",
+          "firstChartMs": 359.40000000037253,
+          "completeMs": 735.7999999998137,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158040064,
+          "peak_browser_rss_bytes": 967360512,
+          "peak_sum_rss_bytes": 1125007360,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 18,
+        "warmup": false,
+        "wallStart": 1796306115701,
+        "wallEnd": 1796306116509,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:15.736Z",
+          "firstChartMs": 360.90000000037253,
+          "completeMs": 736.9000000003725,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 158023680,
+          "peak_browser_rss_bytes": 972619776,
+          "peak_sum_rss_bytes": 1130627072,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 19,
+        "warmup": false,
+        "wallStart": 1796306116510,
+        "wallEnd": 1796306117302,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:16.536Z",
+          "firstChartMs": 357.1000000005588,
+          "completeMs": 732.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158220288,
+          "peak_browser_rss_bytes": 973209600,
+          "peak_sum_rss_bytes": 1131249664,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 20,
+        "warmup": false,
+        "wallStart": 1796306117303,
+        "wallEnd": 1796306118108,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:17.336Z",
+          "firstChartMs": 359.20000000018626,
+          "completeMs": 736.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 155959296,
+          "peak_browser_rss_bytes": 974487552,
+          "peak_sum_rss_bytes": 1130381312,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 21,
+        "warmup": false,
+        "wallStart": 1796306118109,
+        "wallEnd": 1796306118906,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:18.137Z",
+          "firstChartMs": 356.70000000018626,
+          "completeMs": 731.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158105600,
+          "peak_browser_rss_bytes": 975683584,
+          "peak_sum_rss_bytes": 1133346816,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 22,
+        "warmup": false,
+        "wallStart": 1796306118907,
+        "wallEnd": 1796306119729,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:18.953Z",
+          "firstChartMs": 361.79999999981374,
+          "completeMs": 740.8999999994412,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158105600,
+          "peak_browser_rss_bytes": 976683008,
+          "peak_sum_rss_bytes": 1134755840,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 23,
+        "warmup": false,
+        "wallStart": 1796306119731,
+        "wallEnd": 1796306120526,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:19.753Z",
+          "firstChartMs": 359.3999999994412,
+          "completeMs": 735.6999999992549,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158269440,
+          "peak_browser_rss_bytes": 979107840,
+          "peak_sum_rss_bytes": 1136508928,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 24,
+        "warmup": false,
+        "wallStart": 1796306120535,
+        "wallEnd": 1796306121346,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:20.569Z",
+          "firstChartMs": 362.70000000018626,
+          "completeMs": 741,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 158089216,
+          "peak_browser_rss_bytes": 979714048,
+          "peak_sum_rss_bytes": 1137721344,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 25,
+        "warmup": false,
+        "wallStart": 1796306121347,
+        "wallEnd": 1796306122139,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:21.370Z",
+          "firstChartMs": 356.90000000037253,
+          "completeMs": 733.7999999998137,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 161693696,
+          "peak_browser_rss_bytes": 980238336,
+          "peak_sum_rss_bytes": 1141456896,
+          "max_app_processes": 4,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 26,
+        "warmup": false,
+        "wallStart": 1796306122140,
+        "wallEnd": 1796306122962,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:22.186Z",
+          "firstChartMs": 363.09999999962747,
+          "completeMs": 740,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158334976,
+          "peak_browser_rss_bytes": 980500480,
+          "peak_sum_rss_bytes": 1138835456,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 27,
+        "warmup": false,
+        "wallStart": 1796306122963,
+        "wallEnd": 1796306123761,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:22.986Z",
+          "firstChartMs": 358,
+          "completeMs": 736.7999999998137,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 156762112,
+          "peak_browser_rss_bytes": 980975616,
+          "peak_sum_rss_bytes": 1137426432,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 28,
+        "warmup": false,
+        "wallStart": 1796306123762,
+        "wallEnd": 1796306124580,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:23.803Z",
+          "firstChartMs": 362.3999999994412,
+          "completeMs": 740.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158482432,
+          "peak_browser_rss_bytes": 981417984,
+          "peak_sum_rss_bytes": 1139884032,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 29,
+        "warmup": false,
+        "wallStart": 1796306124581,
+        "wallEnd": 1796306125371,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:24.603Z",
+          "firstChartMs": 355.8999999994412,
+          "completeMs": 730.0999999996275,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158318592,
+          "peak_browser_rss_bytes": 982548480,
+          "peak_sum_rss_bytes": 1140113408,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 30,
+        "warmup": false,
+        "wallStart": 1796306125372,
+        "wallEnd": 1796306126181,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:25.403Z",
+          "firstChartMs": 361.79999999981374,
+          "completeMs": 741.6999999992549,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 155942912,
+          "peak_browser_rss_bytes": 985317376,
+          "peak_sum_rss_bytes": 1141080064,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 31,
+        "warmup": false,
+        "wallStart": 1796306126182,
+        "wallEnd": 1796306126970,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:26.203Z",
+          "firstChartMs": 356.20000000018626,
+          "completeMs": 731.5,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 11,
+          "peak_app_rss_bytes": 159301632,
+          "peak_browser_rss_bytes": 999751680,
+          "peak_sum_rss_bytes": 1158889472,
+          "max_app_processes": 4,
+          "max_browser_processes": 8
+        }
+      },
+      {
+        "index": 32,
+        "warmup": false,
+        "wallStart": 1796306126972,
+        "wallEnd": 1796306127796,
+        "record": {
+          "kind": "run",
+          "startedAt": "2026-12-03T13:55:27.019Z",
+          "firstChartMs": 363.19999999925494,
+          "completeMs": 740.2999999998137,
+          "status": "ok",
+          "detail": "reference + variant"
+        },
+        "correct": true,
+        "memory": {
+          "samples": 12,
+          "peak_app_rss_bytes": 158318592,
+          "peak_browser_rss_bytes": 1000341504,
+          "peak_sum_rss_bytes": 1158660096,
+          "max_app_processes": 3,
+          "max_browser_processes": 8
+        }
+      }
+    ],
+    "opens": [
+      {
+        "index": 0,
+        "runId": "run-20261203T135527Z-80db7cf5",
+        "expected": "fetched",
+        "wallStart": 1796306127862,
+        "wallEnd": 1796306128034,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:27.953Z",
+          "firstChartMs": 62.59999999962747,
+          "completeMs": 62.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 1,
+        "runId": "run-20261203T135527Z-2e9dc8e9",
+        "expected": "fetched",
+        "wallStart": 1796306128035,
+        "wallEnd": 1796306128168,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.120Z",
+          "firstChartMs": 32.09999999962747,
+          "completeMs": 32.09999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 2,
+        "runId": "run-20261203T135526Z-7518bde1",
+        "expected": "fetched",
+        "wallStart": 1796306128169,
+        "wallEnd": 1796306128300,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.253Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 3,
+        "runId": "run-20261203T135526Z-215e8611",
+        "expected": "fetched",
+        "wallStart": 1796306128301,
+        "wallEnd": 1796306128415,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.370Z",
+          "firstChartMs": 31.699999999254942,
+          "completeMs": 31.699999999254942,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 4,
+        "runId": "run-20261203T135525Z-97dafdec",
+        "expected": "fetched",
+        "wallStart": 1796306128416,
+        "wallEnd": 1796306128531,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.487Z",
+          "firstChartMs": 31.199999999254942,
+          "completeMs": 31.199999999254942,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 5,
+        "runId": "run-20261203T135525Z-4e39d77e",
+        "expected": "fetched",
+        "wallStart": 1796306128532,
+        "wallEnd": 1796306128651,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.603Z",
+          "firstChartMs": 31.5,
+          "completeMs": 31.5,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 6,
+        "runId": "run-20261203T135524Z-d737eddd",
+        "expected": "fetched",
+        "wallStart": 1796306128651,
+        "wallEnd": 1796306128765,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.720Z",
+          "firstChartMs": 31.5,
+          "completeMs": 31.5,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 7,
+        "runId": "run-20261203T135524Z-af9df2ec",
+        "expected": "fetched",
+        "wallStart": 1796306128766,
+        "wallEnd": 1796306128882,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.837Z",
+          "firstChartMs": 31.09999999962747,
+          "completeMs": 31.09999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 8,
+        "runId": "run-20261203T135524Z-45ad4380",
+        "expected": "fetched",
+        "wallStart": 1796306128885,
+        "wallEnd": 1796306128998,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:28.953Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 9,
+        "runId": "run-20261203T135523Z-54264343",
+        "expected": "fetched",
+        "wallStart": 1796306129000,
+        "wallEnd": 1796306129116,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.070Z",
+          "firstChartMs": 31.299999999813735,
+          "completeMs": 31.299999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 10,
+        "runId": "run-20261203T135523Z-0c1adbfc",
+        "expected": "fetched",
+        "wallStart": 1796306129117,
+        "wallEnd": 1796306129235,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.186Z",
+          "firstChartMs": 31.700000000186265,
+          "completeMs": 31.700000000186265,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 11,
+        "runId": "run-20261203T135522Z-b6eaf631",
+        "expected": "fetched",
+        "wallStart": 1796306129235,
+        "wallEnd": 1796306129349,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.303Z",
+          "firstChartMs": 31,
+          "completeMs": 31,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 12,
+        "runId": "run-20261203T135522Z-8ecb098b",
+        "expected": "fetched",
+        "wallStart": 1796306129355,
+        "wallEnd": 1796306129499,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.453Z",
+          "firstChartMs": 32.5,
+          "completeMs": 32.5,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 13,
+        "runId": "run-20261203T135522Z-0f9f12e3",
+        "expected": "fetched",
+        "wallStart": 1796306129499,
+        "wallEnd": 1796306129615,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.570Z",
+          "firstChartMs": 31.299999999813735,
+          "completeMs": 31.299999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 14,
+        "runId": "run-20261203T135521Z-97fae282",
+        "expected": "fetched",
+        "wallStart": 1796306129616,
+        "wallEnd": 1796306129732,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.686Z",
+          "firstChartMs": 31.700000000186265,
+          "completeMs": 31.700000000186265,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 15,
+        "runId": "run-20261203T135521Z-836babc3",
+        "expected": "fetched",
+        "wallStart": 1796306129733,
+        "wallEnd": 1796306129850,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.803Z",
+          "firstChartMs": 31.799999999813735,
+          "completeMs": 31.799999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 16,
+        "runId": "run-20261203T135520Z-a6ed1540",
+        "expected": "fetched",
+        "wallStart": 1796306129850,
+        "wallEnd": 1796306129966,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:29.919Z",
+          "firstChartMs": 31.799999999813735,
+          "completeMs": 31.799999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 17,
+        "runId": "run-20261203T135520Z-69b8eaf6",
+        "expected": "fetched",
+        "wallStart": 1796306129967,
+        "wallEnd": 1796306130082,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.036Z",
+          "firstChartMs": 31.5,
+          "completeMs": 31.5,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 18,
+        "runId": "run-20261203T135520Z-314e74b8",
+        "expected": "fetched",
+        "wallStart": 1796306130084,
+        "wallEnd": 1796306130199,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.153Z",
+          "firstChartMs": 31.399999999441206,
+          "completeMs": 31.399999999441206,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 19,
+        "runId": "run-20261203T135519Z-bb9558ab",
+        "expected": "fetched",
+        "wallStart": 1796306130200,
+        "wallEnd": 1796306130314,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.269Z",
+          "firstChartMs": 31.699999999254942,
+          "completeMs": 31.699999999254942,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 20,
+        "runId": "run-20261203T135519Z-a5096196",
+        "expected": "fetched",
+        "wallStart": 1796306130316,
+        "wallEnd": 1796306130432,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.386Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 21,
+        "runId": "run-20261203T135518Z-85735b6e",
+        "expected": "fetched",
+        "wallStart": 1796306130432,
+        "wallEnd": 1796306130615,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.570Z",
+          "firstChartMs": 32,
+          "completeMs": 32,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 22,
+        "runId": "run-20261203T135518Z-45e040de",
+        "expected": "fetched",
+        "wallStart": 1796306130617,
+        "wallEnd": 1796306130730,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.686Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 23,
+        "runId": "run-20261203T135518Z-15dacc21",
+        "expected": "fetched",
+        "wallStart": 1796306130731,
+        "wallEnd": 1796306130848,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.803Z",
+          "firstChartMs": 31.200000000186265,
+          "completeMs": 31.200000000186265,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 24,
+        "runId": "run-20261203T135517Z-7c3a3654",
+        "expected": "fetched",
+        "wallStart": 1796306130849,
+        "wallEnd": 1796306130965,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:30.920Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 25,
+        "runId": "run-20261203T135517Z-121489cb",
+        "expected": "fetched",
+        "wallStart": 1796306130966,
+        "wallEnd": 1796306131081,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.036Z",
+          "firstChartMs": 31.799999999813735,
+          "completeMs": 31.799999999813735,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 26,
+        "runId": "run-20261203T135516Z-baa58598",
+        "expected": "fetched",
+        "wallStart": 1796306131083,
+        "wallEnd": 1796306131198,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.153Z",
+          "firstChartMs": 31.90000000037253,
+          "completeMs": 31.90000000037253,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 27,
+        "runId": "run-20261203T135516Z-a701fbd0",
+        "expected": "fetched",
+        "wallStart": 1796306131199,
+        "wallEnd": 1796306131318,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.269Z",
+          "firstChartMs": 31.59999999962747,
+          "completeMs": 31.59999999962747,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 28,
+        "runId": "run-20261203T135516Z-96f2ffae",
+        "expected": "fetched",
+        "wallStart": 1796306131318,
+        "wallEnd": 1796306131432,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.386Z",
+          "firstChartMs": 31.899999999441206,
+          "completeMs": 31.899999999441206,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 29,
+        "runId": "run-20261203T135515Z-e1bec6ef",
+        "expected": "fetched",
+        "wallStart": 1796306131433,
+        "wallEnd": 1796306131548,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.503Z",
+          "firstChartMs": 31.899999999441206,
+          "completeMs": 31.899999999441206,
+          "status": "ok",
+          "detail": "fetched"
+        }
+      },
+      {
+        "index": 0,
+        "runId": "run-20261203T135527Z-80db7cf5",
+        "expected": "cached",
+        "wallStart": 1796306131550,
+        "wallEnd": 1796306131688,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.653Z",
+          "firstChartMs": 17,
+          "completeMs": 17,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 1,
+        "runId": "run-20261203T135527Z-2e9dc8e9",
+        "expected": "cached",
+        "wallStart": 1796306131688,
+        "wallEnd": 1796306131803,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.770Z",
+          "firstChartMs": 15.399999999441206,
+          "completeMs": 15.399999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 2,
+        "runId": "run-20261203T135526Z-7518bde1",
+        "expected": "cached",
+        "wallStart": 1796306131803,
+        "wallEnd": 1796306131920,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:31.886Z",
+          "firstChartMs": 15,
+          "completeMs": 15,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 3,
+        "runId": "run-20261203T135526Z-215e8611",
+        "expected": "cached",
+        "wallStart": 1796306131920,
+        "wallEnd": 1796306132037,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.003Z",
+          "firstChartMs": 16.300000000745058,
+          "completeMs": 16.300000000745058,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 4,
+        "runId": "run-20261203T135525Z-97dafdec",
+        "expected": "cached",
+        "wallStart": 1796306132037,
+        "wallEnd": 1796306132154,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.120Z",
+          "firstChartMs": 15.5,
+          "completeMs": 15.5,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 5,
+        "runId": "run-20261203T135525Z-4e39d77e",
+        "expected": "cached",
+        "wallStart": 1796306132154,
+        "wallEnd": 1796306132272,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.236Z",
+          "firstChartMs": 16.399999999441206,
+          "completeMs": 16.399999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 6,
+        "runId": "run-20261203T135524Z-d737eddd",
+        "expected": "cached",
+        "wallStart": 1796306132273,
+        "wallEnd": 1796306132387,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.353Z",
+          "firstChartMs": 15.399999999441206,
+          "completeMs": 15.399999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 7,
+        "runId": "run-20261203T135524Z-af9df2ec",
+        "expected": "cached",
+        "wallStart": 1796306132387,
+        "wallEnd": 1796306132533,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.469Z",
+          "firstChartMs": 15.399999999441206,
+          "completeMs": 15.399999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 8,
+        "runId": "run-20261203T135524Z-45ad4380",
+        "expected": "cached",
+        "wallStart": 1796306132534,
+        "wallEnd": 1796306132636,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.603Z",
+          "firstChartMs": 17.40000000037253,
+          "completeMs": 17.40000000037253,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 9,
+        "runId": "run-20261203T135523Z-54264343",
+        "expected": "cached",
+        "wallStart": 1796306132636,
+        "wallEnd": 1796306132754,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.720Z",
+          "firstChartMs": 15.600000000558794,
+          "completeMs": 15.600000000558794,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 10,
+        "runId": "run-20261203T135523Z-0c1adbfc",
+        "expected": "cached",
+        "wallStart": 1796306132754,
+        "wallEnd": 1796306132870,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.836Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 11,
+        "runId": "run-20261203T135522Z-b6eaf631",
+        "expected": "cached",
+        "wallStart": 1796306132870,
+        "wallEnd": 1796306132988,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:32.953Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 12,
+        "runId": "run-20261203T135522Z-8ecb098b",
+        "expected": "cached",
+        "wallStart": 1796306132988,
+        "wallEnd": 1796306133104,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.070Z",
+          "firstChartMs": 15.899999999441206,
+          "completeMs": 15.899999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 13,
+        "runId": "run-20261203T135522Z-0f9f12e3",
+        "expected": "cached",
+        "wallStart": 1796306133105,
+        "wallEnd": 1796306133220,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.186Z",
+          "firstChartMs": 15.599999999627471,
+          "completeMs": 15.599999999627471,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 14,
+        "runId": "run-20261203T135521Z-97fae282",
+        "expected": "cached",
+        "wallStart": 1796306133220,
+        "wallEnd": 1796306133339,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.303Z",
+          "firstChartMs": 17,
+          "completeMs": 17,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 15,
+        "runId": "run-20261203T135521Z-836babc3",
+        "expected": "cached",
+        "wallStart": 1796306133339,
+        "wallEnd": 1796306133452,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.420Z",
+          "firstChartMs": 15.200000000186265,
+          "completeMs": 15.200000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 16,
+        "runId": "run-20261203T135520Z-a6ed1540",
+        "expected": "cached",
+        "wallStart": 1796306133452,
+        "wallEnd": 1796306133569,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.536Z",
+          "firstChartMs": 15.899999999441206,
+          "completeMs": 15.899999999441206,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 17,
+        "runId": "run-20261203T135520Z-69b8eaf6",
+        "expected": "cached",
+        "wallStart": 1796306133570,
+        "wallEnd": 1796306133686,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.653Z",
+          "firstChartMs": 15.900000000372529,
+          "completeMs": 15.900000000372529,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 18,
+        "runId": "run-20261203T135520Z-314e74b8",
+        "expected": "cached",
+        "wallStart": 1796306133687,
+        "wallEnd": 1796306133802,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.769Z",
+          "firstChartMs": 15.299999999813735,
+          "completeMs": 15.299999999813735,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 19,
+        "runId": "run-20261203T135519Z-bb9558ab",
+        "expected": "cached",
+        "wallStart": 1796306133802,
+        "wallEnd": 1796306133920,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:33.887Z",
+          "firstChartMs": 16.09999999962747,
+          "completeMs": 16.09999999962747,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 20,
+        "runId": "run-20261203T135519Z-a5096196",
+        "expected": "cached",
+        "wallStart": 1796306133920,
+        "wallEnd": 1796306134038,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.003Z",
+          "firstChartMs": 16.100000000558794,
+          "completeMs": 16.100000000558794,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 21,
+        "runId": "run-20261203T135518Z-85735b6e",
+        "expected": "cached",
+        "wallStart": 1796306134038,
+        "wallEnd": 1796306134221,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.186Z",
+          "firstChartMs": 17.299999999813735,
+          "completeMs": 17.299999999813735,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 22,
+        "runId": "run-20261203T135518Z-45e040de",
+        "expected": "cached",
+        "wallStart": 1796306134221,
+        "wallEnd": 1796306134336,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.303Z",
+          "firstChartMs": 15.700000000186265,
+          "completeMs": 15.700000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 23,
+        "runId": "run-20261203T135518Z-15dacc21",
+        "expected": "cached",
+        "wallStart": 1796306134336,
+        "wallEnd": 1796306134454,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.420Z",
+          "firstChartMs": 15.700000000186265,
+          "completeMs": 15.700000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 24,
+        "runId": "run-20261203T135517Z-7c3a3654",
+        "expected": "cached",
+        "wallStart": 1796306134454,
+        "wallEnd": 1796306134571,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.536Z",
+          "firstChartMs": 16,
+          "completeMs": 16,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 25,
+        "runId": "run-20261203T135517Z-121489cb",
+        "expected": "cached",
+        "wallStart": 1796306134571,
+        "wallEnd": 1796306134686,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.653Z",
+          "firstChartMs": 14.800000000745058,
+          "completeMs": 14.800000000745058,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 26,
+        "runId": "run-20261203T135516Z-baa58598",
+        "expected": "cached",
+        "wallStart": 1796306134687,
+        "wallEnd": 1796306134800,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.770Z",
+          "firstChartMs": 15.099999999627471,
+          "completeMs": 15.099999999627471,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 27,
+        "runId": "run-20261203T135516Z-a701fbd0",
+        "expected": "cached",
+        "wallStart": 1796306134801,
+        "wallEnd": 1796306134919,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:34.886Z",
+          "firstChartMs": 15.199999999254942,
+          "completeMs": 15.199999999254942,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 28,
+        "runId": "run-20261203T135516Z-96f2ffae",
+        "expected": "cached",
+        "wallStart": 1796306134919,
+        "wallEnd": 1796306135037,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:35.003Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
+          "status": "ok",
+          "detail": "cached"
+        }
+      },
+      {
+        "index": 29,
+        "runId": "run-20261203T135515Z-e1bec6ef",
+        "expected": "cached",
+        "wallStart": 1796306135037,
+        "wallEnd": 1796306135153,
+        "record": {
+          "kind": "open",
+          "startedAt": "2026-12-03T13:55:35.119Z",
+          "firstChartMs": 14.799999999813735,
+          "completeMs": 14.799999999813735,
+          "status": "ok",
+          "detail": "cached"
+        }
+      }
+    ],
+    "axes": [
+      {
+        "index": 0,
+        "target": "Temps",
+        "wallStart": 1796306135153,
+        "wallEnd": 1796306135214,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.186Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 1,
+        "target": "Angle",
+        "wallStart": 1796306135215,
+        "wallEnd": 1796306135265,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.236Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 2,
+        "target": "Temps",
+        "wallStart": 1796306135265,
+        "wallEnd": 1796306135320,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.286Z",
+          "firstChartMs": 14.600000000558794,
+          "completeMs": 14.600000000558794,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 3,
+        "target": "Angle",
+        "wallStart": 1796306135340,
+        "wallEnd": 1796306135402,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.370Z",
+          "firstChartMs": 15.5,
+          "completeMs": 15.5,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 4,
+        "target": "Temps",
+        "wallStart": 1796306135402,
+        "wallEnd": 1796306135466,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.436Z",
+          "firstChartMs": 16.300000000745058,
+          "completeMs": 16.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 5,
+        "target": "Angle",
+        "wallStart": 1796306135466,
+        "wallEnd": 1796306135537,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.503Z",
+          "firstChartMs": 14.800000000745058,
+          "completeMs": 14.800000000745058,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 6,
+        "target": "Temps",
+        "wallStart": 1796306135537,
+        "wallEnd": 1796306135596,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.570Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 7,
+        "target": "Angle",
+        "wallStart": 1796306135598,
+        "wallEnd": 1796306135648,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.619Z",
+          "firstChartMs": 14.899999999441206,
+          "completeMs": 14.899999999441206,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 8,
+        "target": "Temps",
+        "wallStart": 1796306135648,
+        "wallEnd": 1796306135701,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.670Z",
+          "firstChartMs": 17.40000000037253,
+          "completeMs": 17.40000000037253,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 9,
+        "target": "Angle",
+        "wallStart": 1796306135701,
+        "wallEnd": 1796306135766,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.736Z",
+          "firstChartMs": 14.299999999813735,
+          "completeMs": 14.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 10,
+        "target": "Temps",
+        "wallStart": 1796306135767,
+        "wallEnd": 1796306135833,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.803Z",
+          "firstChartMs": 14.300000000745058,
+          "completeMs": 14.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 11,
+        "target": "Angle",
+        "wallStart": 1796306135833,
+        "wallEnd": 1796306135898,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.870Z",
+          "firstChartMs": 14.299999999813735,
+          "completeMs": 14.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 12,
+        "target": "Temps",
+        "wallStart": 1796306135898,
+        "wallEnd": 1796306135947,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.920Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 13,
+        "target": "Angle",
+        "wallStart": 1796306135947,
+        "wallEnd": 1796306136000,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:35.970Z",
+          "firstChartMs": 15.299999999813735,
+          "completeMs": 15.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 14,
+        "target": "Temps",
+        "wallStart": 1796306136000,
+        "wallEnd": 1796306136065,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.036Z",
+          "firstChartMs": 14.600000000558794,
+          "completeMs": 14.600000000558794,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 15,
+        "target": "Angle",
+        "wallStart": 1796306136066,
+        "wallEnd": 1796306136115,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.086Z",
+          "firstChartMs": 14.400000000372529,
+          "completeMs": 14.400000000372529,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 16,
+        "target": "Temps",
+        "wallStart": 1796306136116,
+        "wallEnd": 1796306136181,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.153Z",
+          "firstChartMs": 14.300000000745058,
+          "completeMs": 14.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 17,
+        "target": "Angle",
+        "wallStart": 1796306136181,
+        "wallEnd": 1796306136237,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.204Z",
+          "firstChartMs": 16.59999999962747,
+          "completeMs": 16.59999999962747,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 18,
+        "target": "Temps",
+        "wallStart": 1796306136237,
+        "wallEnd": 1796306136305,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.271Z",
+          "firstChartMs": 14,
+          "completeMs": 14,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 19,
+        "target": "Angle",
+        "wallStart": 1796306136305,
+        "wallEnd": 1796306136372,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.337Z",
+          "firstChartMs": 14.399999999441206,
+          "completeMs": 14.399999999441206,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 20,
+        "target": "Temps",
+        "wallStart": 1796306136372,
+        "wallEnd": 1796306136434,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.404Z",
+          "firstChartMs": 14.300000000745058,
+          "completeMs": 14.300000000745058,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 21,
+        "target": "Angle",
+        "wallStart": 1796306136436,
+        "wallEnd": 1796306136503,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.471Z",
+          "firstChartMs": 14.599999999627471,
+          "completeMs": 14.599999999627471,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 22,
+        "target": "Temps",
+        "wallStart": 1796306136504,
+        "wallEnd": 1796306136570,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.537Z",
+          "firstChartMs": 16.700000000186265,
+          "completeMs": 16.700000000186265,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 23,
+        "target": "Angle",
+        "wallStart": 1796306136571,
+        "wallEnd": 1796306136638,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.604Z",
+          "firstChartMs": 14.299999999813735,
+          "completeMs": 14.299999999813735,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 24,
+        "target": "Temps",
+        "wallStart": 1796306136638,
+        "wallEnd": 1796306136703,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.671Z",
+          "firstChartMs": 13.700000000186265,
+          "completeMs": 13.700000000186265,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 25,
+        "target": "Angle",
+        "wallStart": 1796306136703,
+        "wallEnd": 1796306136766,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.737Z",
+          "firstChartMs": 13.5,
+          "completeMs": 13.5,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 26,
+        "target": "Temps",
+        "wallStart": 1796306136767,
+        "wallEnd": 1796306136834,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.804Z",
+          "firstChartMs": 16.200000000186265,
+          "completeMs": 16.200000000186265,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 27,
+        "target": "Angle",
+        "wallStart": 1796306136834,
+        "wallEnd": 1796306136902,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.870Z",
+          "firstChartMs": 14.5,
+          "completeMs": 14.5,
+          "status": "ok",
+          "detail": "angle"
+        }
+      },
+      {
+        "index": 28,
+        "target": "Temps",
+        "wallStart": 1796306136911,
+        "wallEnd": 1796306136982,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:36.940Z",
+          "firstChartMs": 14.599999999627471,
+          "completeMs": 14.599999999627471,
+          "status": "ok",
+          "detail": "time"
+        }
+      },
+      {
+        "index": 29,
+        "target": "Angle",
+        "wallStart": 1796306136982,
+        "wallEnd": 1796306137036,
+        "record": {
+          "kind": "axis",
+          "startedAt": "2026-12-03T13:55:37.005Z",
+          "firstChartMs": 14.600000000558794,
+          "completeMs": 14.600000000558794,
+          "status": "ok",
+          "detail": "angle"
+        }
+      }
+    ],
+    "failures": []
+  },
+  "failures": [],
+  "limitations": [
+    "Kinematic demo workload only; the SCN-001 ring-liner case (#11) is not implemented",
+    "One machine; the 16 GB integrated-graphics profile (Pacien) and the GTX 1050 Ti profile (Divin) are not measured yet",
+    "Headless Chrome unless --headed: rendering runs without a visible window, which can differ from an interactive session",
+    "Each run spawns a fresh worker process, which dominates the click-to-chart time",
+    "Durations come from the page clock; they are not comparable with the API baseline's client clock span by span"
+  ],
+  "passed": true
+}

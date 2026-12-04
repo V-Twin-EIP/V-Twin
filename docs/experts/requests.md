@@ -21,4 +21,6 @@ We are a team of five students at Epitech working on V-Twin, an open-source proj
 ---
 
 ## Request N · <profile name> · <domain>
-Status: Prepared, not sent
+| N° | Profile | Domain | Question | Sent date |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Prof. Rob Dwyer-Joyce | Tribology | For a model of friction and wear at the piston ring–cylinder liner interface, which experimental measurements would you recommend using as independent references to validate the model? In particular, would oil-film thickness and friction force be suitable measurements, and what operating conditions should be considered? | 2026-11-17
