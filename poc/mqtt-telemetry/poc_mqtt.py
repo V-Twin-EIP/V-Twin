@@ -104,8 +104,9 @@ class Broker:
     def reset(self, autosave_s: int | None = None) -> None:
         """Start a scenario from an empty broker state (no sessions from earlier runs).
 
-        By default Mosquitto writes its persistence file only on clean shutdown.
-        ``autosave_s`` adds a periodic save so sessions survive a crash.
+        By default Mosquitto writes its persistence file on clean shutdown and
+        every 30 minutes; ``autosave_s`` saves often enough for sessions to
+        survive a crash within a scenario.
         """
         (self.workdir / "vtwin-poc.db").unlink(missing_ok=True)
         conf = (HERE / "mosquitto.conf").read_text()

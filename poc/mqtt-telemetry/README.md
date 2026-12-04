@@ -75,6 +75,33 @@ Données brutes : [results/mqtt-poc-2026-11-12.json](results/mqtt-poc-2026-11-12
 - **Crash avec `autosave_interval 1` :** session reprise 3 fois sur 3, aucune perte. Le broker renvoie un message déjà livré par essai (QoS 1, au moins une fois). Le consommateur le reconnaît à son `seq` et l'écarte.
 - **Messages invalides :** tous rejetés et comptés par motif, sans bloquer le flux.
 
+### Reproduction du 4 décembre 2026
+
+On a rejoué le flux normal et les trois pannes du broker sur une version identifiée : commit `127b533` de cette branche, avec les mêmes versions (Mosquitto 2.1.2, paho-mqtt 2.1.0, Python 3.13.16) et la même machine (Mac M4, macOS 26.6.2). Chaque scénario a été répété 3 fois.
+
+| Scénario | Envoyés | Reçus | Perdus | Doublons écartés | Session reprise après la panne |
+| :--- | ---: | ---: | ---: | ---: | :---: |
+| `nominal_obd_10hz` | 200 | 200 / 200 / 200 | 0 / 0 / 0 | 0 | sans objet |
+| `broker_restart` (arrêt propre) | 1000 | 1000 / 1000 / 1000 | 0 / 0 / 0 | 0 | 3 sur 3 |
+| `broker_crash` (réglage par défaut) | 1000 | 823 / 1000 / 997 | **177 / 0 / 3** | 0 | **0 sur 3** |
+| `broker_crash_autosave_1s` | 1000 | 1000 / 1000 / 1000 | 0 / 0 / 0 | 1 par essai | 3 sur 3 |
+
+Le résultat du 12 novembre se confirme :
+- **Réglage par défaut :** le broker oublie la session à chaque crash, et la perte varie d'un essai à l'autre (0 à 177 messages). Elle dépend du moment où l'abonné se réabonne.
+- **`autosave_interval 1` :** la session est reprise à chaque fois, sans aucune perte. Le seul effet est un doublon par essai, que le consommateur écarte grâce au numéro de séquence.
+
+Réglages de persistance : `persistence true`, `persistence_file vtwin-poc.db` ([mosquitto.conf](mosquitto.conf)), plus `autosave_interval 1` et `autosave_on_changes false` pour le dernier scénario. Données brutes : [results/mqtt-poc-2026-12-04.json](results/mqtt-poc-2026-12-04.json). La provenance des trames est **synthétique** : aucun véhicule.
+
+Commande :
+
+```sh
+uv run --no-project --with paho-mqtt==2.1.0 python poc/mqtt-telemetry/poc_mqtt.py --repeat 3 \
+  --only nominal_obd_10hz broker_restart broker_crash broker_crash_autosave_1s \
+  --output poc/mqtt-telemetry/results/mqtt-poc-2026-12-04.json
+```
+
+La comparaison avec HTTP/REST est dans le [benchmark de transport #42](../../benchmarks/transport/README.md).
+
 ## Conclusion
 
 1. MQTT v5 avec QoS 1 et sessions persistantes répond au besoin de **transport fiable** du futur jumeau, à condition de :
