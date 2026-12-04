@@ -52,13 +52,18 @@ Ce que disent les sources :
 
 Cet essai est une **vérification** (solveur contre solveur), sur des données synthétiques déclarées. Ce n'est pas une validation physique.
 
-**Données manquantes :**
-- le profil, la largeur et la tension du segment du Hydra ;
-- les deux lois μ(T) ;
-- la pression des gaz derrière le segment ;
-- une mesure indépendante de `h_min` sur un moteur comparable.
+**Données manquantes pour opposer la référence physique au PINN** (mise à jour du 4 décembre 2026) :
 
-**Conséquence :** l'essai se lance avec des valeurs marquées « hypothèse de démo ». Aucune conclusion physique n'en sortira tant que #3/#4 n'auront pas fixé les paramètres et la référence de mesure.
+| Donnée | Pourquoi l'essai en a besoin | Source à obtenir | Ticket | État |
+| :--- | :--- | :--- | :--- | :--- |
+| Profil du segment de feu (forme de la face), largeur axiale | Fixe `h(x)` dans l'équation de Reynolds, donc `h_min` | Documentation du Hydra ou de son segment ; à défaut, profil parabolique de la littérature, marqué « hypothèse » | #3, #11 | Manquante |
+| Tension du segment et pression des gaz derrière lui | Donnent la charge radiale que le film doit porter | Fiche du segment ; courbe de pression cylindre du cas d'étude | #11 | Manquante |
+| Viscosité de chaque huile en fonction de la température, μ(T) | Seule entrée qui change entre CONF-A et CONF-B | Fiches techniques des deux huiles (viscosités à 40 et 100 °C), puis une loi viscosité–température | #3 | Huiles à choisir |
+| Température de la chemise au niveau du segment | Fixe la viscosité dans le contact | Hypothèse de démo, puis modèle thermique | #11 | Manquante |
+| Vitesse du piston à l'angle choisi | Entraîne le film | Moteur cinématique V-Twin (`vtwin run`), déjà disponible | — | **Disponible** |
+| Mesure indépendante de `h_min` | Valider, pas seulement vérifier | Question à l'expert de Sheffield (#36) ; ordre de grandeur de Mills et al. (2015) | #4, #36 | Question prête, réponse attendue |
+
+**Conséquence :** une seule donnée est disponible aujourd'hui, la vitesse du piston. L'essai peut donc se lancer seulement avec des valeurs marquées « hypothèse de démo ». Il comparera alors deux méthodes de calcul entre elles, sans rien dire de la physique. Aucune conclusion physique n'en sortira tant que #3/#11 n'auront pas fixé les paramètres et que #4 n'aura pas fixé la mesure de référence. La décision V1 ci-dessous ne change pas : on garde la référence physique.
 
 ## 5. Décision pour la V1
 
