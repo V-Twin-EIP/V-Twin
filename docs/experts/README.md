@@ -1,6 +1,6 @@
 # Expert collaboration (C1 · `track:experts`)
 
-> Status: work in progress, last updated 2026-11-12. Tracked in [#36](https://github.com/V-Twin-EIP/V-Twin/issues/36).
+> Status: work in progress, last updated 2026-12-17. Tracked in [#36](https://github.com/V-Twin-EIP/V-Twin/issues/36).
 
 ## 1. Prioritization of external expertise needs
 
@@ -55,6 +55,7 @@ An external review would help identify potential bottlenecks and determine wheth
 | Name | Public profile | Specialty | Why this person | Domain |
 | :--- | :--- | :--- | :--- | :--- |
 | Prof. Rob Dwyer-Joyce | University of Sheffield | Tribology | His research directly covers piston ring–liner contacts and oil-film measurement. His expertise could help identify an independent measurement for validating our friction model. | Tribology / wear |
+| Prof. Martin Priest | Principal Consultant at ESR Technology; Visiting Professor at the University of Leeds; Honorary Professor at the University of Sheffield; Visiting Professor at the University of Lancashire | Tribology, friction and wear | His expertise covers tribology, engine friction, lubricant behaviour and wear modelling. He contributed technical recommendations and references during our email exchange. | Tribology / wear |
 
 ## 4. Prepared requests
 
