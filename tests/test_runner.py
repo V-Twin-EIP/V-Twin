@@ -250,3 +250,22 @@ def test_reconcile_completes_a_run_stopped_after_publication(
     assert [item.run_id for item in service.reconcile()] == [run_id]
     assert service.status(run_id).state is RunState.COMPLETED
     assert service.replay(run_id).identical
+
+
+def test_worker_entry_point_does_not_import_scipy() -> None:
+    """Regression guard for #47: SciPy cost ~135 ms in every spawned kinematics worker."""
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys, vtwin.bootstrap; "
+            "print(any(m.split('.')[0] == 'scipy' for m in sys.modules))",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.strip() == "False"

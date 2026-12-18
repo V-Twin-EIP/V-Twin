@@ -10,6 +10,8 @@ The first application is a local, single-user **batch sandbox**, with one numeri
 
 **December 3 update:** a [browser campaign](../benchmarks/reports/browser-baseline-2026-12-03.md) measures the real dashboard with stop points taken in the DOM: click → first readable chart median 362 ms, both cases 741 ms, stored-result open 32 ms (fetched) and curve change 14 ms, 30 correct attempts each on Raphael's M4 with headless Chrome. The [tracking table](../benchmarks/README.md#december-3-browser-campaign-46) compares its perimeter with the API baseline. The reference profiles, a visible-window campaign, the SCN-001 case and the budgets remain open.
 
+**December 18 update:** [#47](https://github.com/V-Twin-EIP/V-Twin/issues/47) profiled the spawned worker selected by the browser baseline, removed SciPy and a `git` subprocess from its start-up, and measured the same workload before and after in alternating blocks: click → first readable chart 360 → 155 ms, worker 244 → 77 ms, correctness unchanged ([report](../benchmarks/reports/worker-startup-2026-12-18.md)).
+
 ## Confirmed user expectations
 
 We set these targets on October 19, 2026:

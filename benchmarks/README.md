@@ -1,6 +1,6 @@
 # Performance tracking
 
-**PF.1 #39:** [KPI definitions, targets and protocol](../docs/performance.md). Register created on October 19, 2026 and updated on December 3, 2026. It records measured values with their perimeter and every metric still missing; no technical budget is adopted.
+**PF.1 #39:** [KPI definitions, targets and protocol](../docs/performance.md). Register created on October 19, 2026 and updated on December 18, 2026. It records measured values with their perimeter and every metric still missing; no technical budget is adopted.
 
 ## KPI register
 
@@ -8,8 +8,8 @@ Updated **December 3, 2026**. Every measured value is on the kinematic demo work
 
 | Metric | User expectation | Measured, with variability | Perimeter and conditions | Adopted budget | Still unavailable |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Primary: `run_ready_s`, one case | ≤ 60 s per calculation, through usable initial graphs. | **362 ms** median, p95 468 ms, max 495 ms, sd 36 ms (30/30 correct, [Dec 3](reports/browser-baseline-2026-12-03.md)). API part alone: 306 ms median, p95 447 ms ([Nov 12](reports/runner-api-baseline-2026-11-12.md)). | Browser: click → reference line drawn, Chrome 158 headless, `c90560d`. API: POST → series decoded, Python client, `e5c8ad3`. | Unset. | Visible-window campaign; Pacien and Divin profiles; SCN-001 case. |
-| Two-case comparison (supporting) | Measured separately; not part of the 60 s target. | 741 ms median, p95 877 ms, max 958 ms. | Both cases run in sequence; each pays a worker start-up. | Unset. | Same as above. |
+| Primary: `run_ready_s`, one case | ≤ 60 s per calculation, through usable initial graphs. | **155 ms** median, p95 174 ms, sd 20 ms after the worker start-up optimization (30/30 correct, [Dec 18](reports/worker-startup-2026-12-18.md)); 360 ms before on the same protocol. Dec 3 baseline: 362 ms ([report](reports/browser-baseline-2026-12-03.md)). API part alone, Nov 12: 306 ms. | Browser: click → reference line drawn, Chrome 158 headless, `c90560d`. API: POST → series decoded, Python client, `e5c8ad3`. | Unset. | Visible-window campaign; Pacien and Divin profiles; SCN-001 case. |
+| Two-case comparison (supporting) | Measured separately; not part of the 60 s target. | 322 ms median, p95 430 ms after #47 (735 ms before; 741 ms on Dec 3). | Both cases run in sequence; each pays a worker start-up. | Unset. | Same as above. |
 | Primary: `simulation_rate` | Batch workflow; no real-time requirement. | 312 s_sim/s_wall aggregate (Nov 12). | Closed-form kinematics: not indicative of an ODE or contact model. | Minimum unset. | Any rate from the film-thickness model (#11). |
 | Primary: `peak_sampled_app_rss_bytes` | Usable on the 16 GB Pacien and Divin profiles, including dashboard-only operation. | Application group 189 MiB, browser group 1,109 MiB, same-tick sum 1,189 MiB (Dec 3). Without browser: 170 MiB nominal, 347 MiB at 1 M samples (Nov 12). | 50 ms sampling, shared pages counted once per process; headless Chrome profile dedicated to the bench. | Cap and headroom unset. | Visible-window browser memory; integrated-graphics profile; paging indicators. |
 | Supporting: `stored_result_ready_s` | < 1 s, including retrieval and rendering. | 32 ms median fetched (p95 32, max 63, sd 6); 16 ms from the client cache. | Empty client cache after a page reload; 721 samples per run. | Unset. | Large outputs: API retrieval alone takes 1.45 s at 1 M samples (Nov 12). |
@@ -144,3 +144,48 @@ The two numbers are close because both are dominated by the worker start-up (≈
 - Stored-result and curve-change readiness are far below 1 s at 721 samples. Re-measure them at the output volumes the SCN-001 case will produce before adopting a budget.
 - The browser group dominates memory (≈ 1.1 GiB headless, shared pages counted). Measure it with a visible window on Pacien's integrated-graphics profile before proposing a cap.
 - Same command on Pacien's machine: `--label pacien-16gb-igpu --headed`; on Divin's: `--label divin-16gb-gtx1050ti --headed`.
+
+## December 18 optimization: worker start-up (#47)
+
+[Before/after report](reports/worker-startup-2026-12-18.md) and [raw attempts](reports/worker-startup-2026-12-18.json), on `raphael-m4-16gb`, Chrome 158 headless. Before: `a0e70a9`; after: `72faf8f` (change in `37894fa`).
+
+**Why this bottleneck.** The December 3 campaign showed the click-to-chart time dominated by the run itself, not by rendering, and the API baseline put about 98 % of a demo run between acceptance and the terminal state while the engine computes in 0.2 ms. A targeted profile of the spawned worker (`python -X importtime`, `cProfile`) located the cost:
+
+| Worker cost, before | ms | Needed by the kinematics worker? |
+| :--- | ---: | :--- |
+| Import of `vtwin.bootstrap` | ≈ 185 | Partly |
+| of which SciPy, through `vtwin.engine.numerics` | ≈ 137 | No: only the analytical ODE check uses it |
+| `git rev-parse` for manifest provenance | ≈ 12 | No: the manifest is written at prepare, before the worker |
+| Computation, checkpoints and series | ≈ 8 | Yes |
+
+**Change.** SciPy's integrator is imported when it is created, and software provenance is computed when a manifest is written. Two small edits in the composition root and the run service; no change to the numerical model, the contracts or the module boundaries.
+
+**Result, same workload and protocol** (3 + 3 alternating blocks of 10 attempts):
+
+| Measure | Before | After | Change |
+| :--- | ---: | ---: | ---: |
+| Worker entry import | 187 ms | 48 ms | -74 % |
+| Spawned worker, start to exit | 244 ms | 77 ms | -69 % |
+| Click → first readable chart | 360 ms (p95 464) | 155 ms (p95 174) | -57 % |
+| Click → both cases drawn | 735 ms (p95 841) | 322 ms (p95 430) | -56 % |
+| Stored-result open, axis change (controls) | 32 / 15 ms | 32 / 15 ms | unchanged |
+
+The user-visible gain (≈ 205 ms) exceeds the worker gain (≈ 167 ms) because the dashboard polls the run status every 100 ms: a faster worker often finishes one polling tick earlier.
+
+**Guardrails.** 60/60 measured attempts correct in each variant (stroke, dead-centre speed, period, sample count); the full test suite passes; a new test fails if the worker entry point imports SciPy again. Manifests still record software versions and the source commit.
+
+**Trade-offs and decision.** The cost is one deferred import: the first call that creates the SciPy integrator pays its import once, which only `vtwin check-numerics` does. No precision, isolation or complexity is traded. **Decision: keep.**
+
+**Limits.** One machine, headless Chrome, kinematic demo case. The remaining fixed costs are the interpreter start and NumPy import in each worker (≈ 77 ms in all) and the 100 ms status polling, now about half of the click-to-chart time; a persistent worker or a shorter polling interval are the next candidates, to measure on the SCN-001 case before changing anything.
+
+Reproduce the comparison, with `<before>` a worktree of the earlier commit:
+
+```sh
+PYTHONPATH=<before>/src uv run --locked --extra api python scripts/profile_worker.py --variant before --output artifacts/profile-before.json
+uv run --locked --extra api python scripts/profile_worker.py --variant after --output artifacts/profile-after.json
+PYTHONPATH=<before>/src uv run --locked --extra api python scripts/benchmark_browser.py --label <profile> --variant before --warmups 1 --attempts 10 --output artifacts/ab/before-1.json
+uv run --locked --extra api python scripts/benchmark_browser.py --label <profile> --variant after --warmups 1 --attempts 10 --output artifacts/ab/after-1.json
+uv run --locked --extra api python scripts/compare_variants.py --browser artifacts/ab/*.json --profile artifacts/profile-*.json --output benchmarks/reports/worker-startup-<date>.json
+```
+
+Alternate the two browser commands three times.
