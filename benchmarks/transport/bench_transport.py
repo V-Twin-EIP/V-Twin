@@ -10,6 +10,11 @@ contract validation, losses, duplicates, reordering and end-to-end latency.
   with keep-alive. One request per sample; the producer waits for ``204`` and
   retries the same sample until it is acknowledged (at least once, like QoS 1).
 
+A third scenario fans one stream out to two consumers (dashboard and storage, say).
+MQTT does it in the broker: two subscribers on the same topic, the producer publishes
+once. HTTP has no broker, so the producer posts each sample to two receivers, one after
+the other, and keeps one backlog per receiver.
+
 Producer and receiver share the wall clock, so latencies are local only: no network.
 CPU is the user + system time of every process involved (bench process, plus the
 broker for MQTT), measured on the load scenarios only.
@@ -59,12 +64,14 @@ from poc_mqtt import (  # noqa: E402  (shared generator and consumer from #35)
 
 HTTP_HOST = "127.0.0.1"
 HTTP_PORT = 18831
+HTTP_PORTS = (18831, 18832)  # one receiver per consumer in the fan-out scenario
 HTTP_PATH = "/api/v1/telemetry"
 
 SCENARIOS: dict[str, dict[str, Any]] = {
     "load_500hz": {"rate_hz": 500, "duration_s": 10},
     "load_2000hz": {"rate_hz": 2000, "duration_s": 10},
     "receiver_restart": {"rate_hz": 50, "duration_s": 20, "event": "restart"},
+    "two_consumers_500hz": {"rate_hz": 500, "duration_s": 10, "consumers": 2},
 }
 TRANSPORTS = ("mqtt", "http")
 
@@ -113,27 +120,59 @@ def summarize(
     }
 
 
+def summarize_consumers(
+    all_stats: list[Stats], published: int, publish_s: float, drain_s: float, cpu: float | None
+) -> dict[str, Any]:
+    """One summary per consumer, plus a combined view (losses summed, latencies pooled)."""
+    if len(all_stats) == 1:
+        return summarize(all_stats[0], published, publish_s, drain_s, cpu)
+    per_consumer = [summarize(s, published, publish_s, drain_s, None) for s in all_stats]
+    for entry in per_consumer:
+        for key in ("cpu_s_total", "publish_wall_s", "drain_after_publish_s"):
+            entry.pop(key)
+    pooled = Stats()
+    for s in all_stats:
+        pooled.latencies_ms.extend(s.latencies_ms)
+        pooled.payload_bytes.extend(s.payload_bytes)
+        pooled.duplicates += s.duplicates
+        pooled.out_of_order += s.out_of_order
+        for reason, count in s.invalid.items():
+            pooled.invalid[reason] = pooled.invalid.get(reason, 0) + count
+    combined = summarize(pooled, published, publish_s, drain_s, cpu)
+    combined["received_unique"] = [len(s.seen) for s in all_stats]
+    combined["lost"] = sum(published - len(s.seen) for s in all_stats)
+    combined["delivered_rate_hz"] = None
+    combined["consumers"] = len(all_stats)
+    combined["per_consumer"] = per_consumer
+    return combined
+
+
 def pace(start: float, seq: int, period: float) -> None:
     delay = start + seq * period - time.monotonic()
     if delay > 0:
         time.sleep(delay)
 
 
-def wait_for(stats: Stats, expected: int, timeout_s: float = 15) -> None:
+def wait_for(all_stats: list[Stats], expected: int, timeout_s: float = 15) -> None:
     deadline = time.monotonic() + timeout_s
-    while len(stats.seen) < expected and time.monotonic() < deadline:
+    while any(len(s.seen) < expected for s in all_stats) and time.monotonic() < deadline:
         time.sleep(0.05)
 
 
 # ---------------------------------------------------------------------- MQTT
 def run_mqtt(
-    broker: Broker, name: str, rate_hz: float, duration_s: float, event: str | None = None
+    broker: Broker,
+    name: str,
+    rate_hz: float,
+    duration_s: float,
+    event: str | None = None,
+    consumers: int = 1,
 ) -> dict[str, Any]:
     broker.reset()
     broker.start()
-    stats = Stats()
+    all_stats = [Stats() for _ in range(consumers)]
     tag = f"bench-{name}-{time.time_ns()}"
-    consumer = new_consumer(stats, f"consumer-{tag}")
+    clients = [new_consumer(s, f"consumer{i}-{tag}") for i, s in enumerate(all_stats)]
     time.sleep(0.5)  # persistent subscription exists before the first sample
     producer = new_producer(f"producer-{tag}")
     time.sleep(0.2)
@@ -158,23 +197,25 @@ def run_mqtt(
     publish_s = time.monotonic() - t0
     if injector:
         injector.join()
-    wait_for(stats, total)
+    wait_for(all_stats, total)
     drain_s = time.monotonic() - t0 - publish_s
     cpu = None if event else cpu_s(me) + cpu_s(broker_proc) - cpu0
     producer.disconnect()
     producer.loop_stop()
-    consumer.disconnect()
-    consumer.loop_stop()
+    for client in clients:
+        client.disconnect()
+        client.loop_stop()
     broker.stop()
-    return summarize(stats, total, publish_s, drain_s, cpu)
+    return summarize_consumers(all_stats, total, publish_s, drain_s, cpu)
 
 
 # ---------------------------------------------------------------------- HTTP
 class Receiver:
     """A minimal REST endpoint: one POST per sample, 204 once it is recorded."""
 
-    def __init__(self, stats: Stats) -> None:
+    def __init__(self, stats: Stats, port: int = HTTP_PORT) -> None:
         self.stats = stats
+        self.port = port
         self.server: ThreadingHTTPServer | None = None
         self.thread: threading.Thread | None = None
         self.connections: set[socket.socket] = set()
@@ -203,7 +244,7 @@ class Receiver:
                 return
 
         ThreadingHTTPServer.allow_reuse_address = True
-        self.server = ThreadingHTTPServer((HTTP_HOST, HTTP_PORT), Handler)
+        self.server = ThreadingHTTPServer((HTTP_HOST, self.port), Handler)
         self.server.daemon_threads = True
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
@@ -224,7 +265,8 @@ class Receiver:
 class HttpProducer:
     """Synchronous producer: keeps a backlog while the receiver is unreachable."""
 
-    def __init__(self) -> None:
+    def __init__(self, port: int = HTTP_PORT) -> None:
+        self.port = port
         self.conn: http.client.HTTPConnection | None = None
         self.backlog: list[bytes] = []
         self.retries = 0
@@ -232,7 +274,7 @@ class HttpProducer:
     def _send(self, body: bytes) -> bool:
         try:
             if self.conn is None:
-                self.conn = http.client.HTTPConnection(HTTP_HOST, HTTP_PORT, timeout=2)
+                self.conn = http.client.HTTPConnection(HTTP_HOST, self.port, timeout=2)
             self.conn.request("POST", HTTP_PATH, body, {"Content-Type": "application/json"})
             response = self.conn.getresponse()
             response.read()
@@ -264,11 +306,20 @@ class HttpProducer:
             self.conn.close()
 
 
-def run_http(name: str, rate_hz: float, duration_s: float, event: str | None = None) -> dict:
-    stats = Stats()
-    receiver = Receiver(stats)
-    receiver.start()
-    producer = HttpProducer()
+def run_http(
+    name: str,
+    rate_hz: float,
+    duration_s: float,
+    event: str | None = None,
+    consumers: int = 1,
+) -> dict:
+    all_stats = [Stats() for _ in range(consumers)]
+    receivers = [Receiver(s, port) for s, port in zip(all_stats, HTTP_PORTS, strict=False)]
+    for receiver in receivers:
+        receiver.start()
+    # No broker: the producer itself sends every sample to each consumer, one after the other.
+    producers = [HttpProducer(r.port) for r in receivers]
+    receiver = receivers[0]  # the restart scenario has a single receiver
     me = psutil.Process()
     cpu0 = cpu_s(me)
     t0 = time.monotonic()
@@ -285,18 +336,23 @@ def run_http(name: str, rate_hz: float, duration_s: float, event: str | None = N
     total, period = int(rate_hz * duration_s), 1.0 / rate_hz
     for seq in range(total):
         pace(t0, seq, period)
-        producer.publish(json.dumps(make_sample(seq, seq * period)).encode())
+        body = json.dumps(make_sample(seq, seq * period)).encode()
+        for each in producers:
+            each.publish(body)
     publish_s = time.monotonic() - t0
     if injector:
         injector.join()
-    producer.drain()
-    wait_for(stats, total)
+    for each in producers:
+        each.drain()
+    wait_for(all_stats, total)
     drain_s = time.monotonic() - t0 - publish_s
     cpu = None if event else cpu_s(me) - cpu0
-    producer.close()
-    receiver.stop()
-    result = summarize(stats, total, publish_s, drain_s, cpu)
-    result["http_retries"] = producer.retries
+    for each in producers:
+        each.close()
+    for each in receivers:
+        each.stop()
+    result = summarize_consumers(all_stats, total, publish_s, drain_s, cpu)
+    result["http_retries"] = sum(each.retries for each in producers)
     return result
 
 
@@ -313,8 +369,8 @@ def main() -> int:
     parser.add_argument("--transports", nargs="*", choices=TRANSPORTS, default=list(TRANSPORTS))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if not (free(18830) and free(HTTP_PORT)):
-        raise SystemExit("Ports 18830 and 18831 must be free.")
+    if not (free(18830) and all(free(port) for port in HTTP_PORTS)):
+        raise SystemExit("Ports 18830, 18831 and 18832 must be free.")
     broker = Broker()
     results = []
     try:
@@ -361,6 +417,7 @@ def main() -> int:
             "payload": "JSON, contract vtwin.telemetry-sample 0.1.0",
             "latency": "receiver wall clock minus source_ts_ns, same host",
             "cpu": "user+system s of the bench process (+ broker for MQTT), load scenarios",
+            "fan_out": "MQTT: two subscribers, one publish. HTTP: one POST per receiver",
             "scenarios": SCENARIOS,
         },
         "results": results,
