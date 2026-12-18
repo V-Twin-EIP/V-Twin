@@ -12,7 +12,7 @@ import logging
 import secrets
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
@@ -79,7 +79,8 @@ class ReplayReport:
 class RunService:
     engine: KinematicsEngine
     store: RunStore
-    software: Mapping[str, Any] = field(default_factory=dict)
+    software: Callable[[], Mapping[str, Any]] = dict
+    """Software provenance for the manifest, computed only when a run is prepared."""
     resource_probe: Callable[[], Mapping[str, Any]] = dict
     clock_ns: Callable[[], int] = time.perf_counter_ns
     now: Callable[[], datetime] = lambda: datetime.now(UTC)
@@ -167,7 +168,7 @@ class RunService:
                 "relative_tolerance": REPLAY_RELATIVE_TOLERANCE,
                 "basis": "Numerical reproducibility, not physical accuracy (#4).",
             },
-            "software": dict(self.software),
+            "software": dict(self.software()),
         }
 
     # ---------------------------------------------------------------- compute

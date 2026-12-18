@@ -11,12 +11,15 @@ from typing import Any
 from vtwin.adapters.storage.filesystem import FileRunStore
 from vtwin.application.runner import RunService
 from vtwin.engine.kinematics import SliderCrankKinematics
-from vtwin.engine.numerics import ScipyIntegrator
 from vtwin.ports.engine import KinematicsEngine
 from vtwin.ports.numerics import Integrator
 
 
 def create_integrator() -> Integrator:
+    # Imported here, not at module level: SciPy costs ~135 ms to import and every
+    # spawned kinematics worker imports this module without needing it (#47).
+    from vtwin.engine.numerics import ScipyIntegrator
+
     return ScipyIntegrator()
 
 
@@ -86,7 +89,9 @@ def create_run_service(data_dir: Path, engine: KinematicsEngine | None = None) -
     return RunService(
         engine=engine or create_engine(),
         store=FileRunStore(data_dir),
-        software=software_versions(),
+        # Called only when a manifest is written (prepare, in the coordinator or CLI):
+        # a spawned worker never pays the `git rev-parse` subprocess (#47).
+        software=software_versions,
         resource_probe=peak_rss,
     )
 
