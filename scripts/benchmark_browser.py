@@ -145,6 +145,29 @@ def git(*args: str) -> str | None:
         return None
 
 
+def python_source() -> dict[str, Any]:
+    """Commit of the checkout whose ``vtwin`` package the server imports."""
+    code = "import pathlib, vtwin; print(pathlib.Path(vtwin.__file__).resolve().parents[2])"
+    root = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False
+    ).stdout.strip()
+    modified = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=no", "--", "src"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout.strip()
+    return {
+        "commit": commit or None,
+        "src_modified": bool(modified),
+        "same_checkout": Path(root) == ROOT,
+    }
+
+
 def inventory(label: str, browser: dict[str, Any]) -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as scratch:
         output = Path(scratch) / "inventory.json"
@@ -230,8 +253,13 @@ def main() -> int:
     parser.add_argument(
         "--headed", action="store_true", help="Visible Chrome window instead of headless"
     )
+    parser.add_argument("--warmups", type=int, help="Override the warm-up count")
+    parser.add_argument("--attempts", type=int, help="Override the measured attempts per series")
+    parser.add_argument("--variant", help="Label of the compared version, e.g. before or after")
     args = parser.parse_args()
     warmups, attempts = (1, 3) if args.quick else (3, 30)
+    warmups = args.warmups if args.warmups is not None else warmups
+    attempts = args.attempts if args.attempts is not None else attempts
     if not (ROOT / "web/dist/index.html").is_file():
         parser.error("Build the dashboard first: npm --prefix web run build")
     node = shutil.which("node")
@@ -339,7 +367,11 @@ def main() -> int:
         "source": {
             "commit": git("rev-parse", "HEAD"),
             "tracked_changes": bool(git("status", "--porcelain", "--untracked-files=no")),
+            # The server and workers import vtwin from PYTHONPATH when it is set:
+            # record which checkout's Python code was actually measured.
+            "python_source": python_source(),
         },
+        "variant": args.variant,
         "python": platform.python_version(),
         "counts": {
             "warmups": warmups,
